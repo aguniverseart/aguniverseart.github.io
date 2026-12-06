@@ -36,32 +36,39 @@
       line-height: 1.6;
       min-height: 100vh;
       overflow-x: hidden;
-      background-image: radial-gradient(circle at 50% 0%, rgba(214, 182, 133, 0.11) 0%, transparent 62%);
+      background-image: radial-gradient(circle at 50% 0%, rgba(214, 182, 133, 0.12) 0%, transparent 62%);
     }
 
-    /* 1. АНАЛОГОВОЕ 35ММ ПЛЁНОЧНОЕ ЗЕРНО */
+    /* 1. ЖИВОЕ 35ММ ПЛЁНОЧНОЕ ЗЕРНО И ВИНЬЕТКА */
     .film-grain {
       position: fixed; inset: -50%; width: 200%; height: 200%;
-      pointer-events: none; z-index: 998; opacity: 0.045;
-      background-image: radial-gradient(rgba(214, 182, 133, 0.22) 1px, transparent 0),
-                        radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0);
-      background-size: 24px 24px;
-      background-position: 0 0, 12px 12px;
-      animation: grainShift 0.45s steps(2) infinite;
+      pointer-events: none; z-index: 998; opacity: 0.13;
+      background-image:
+        radial-gradient(rgba(214, 182, 133, 0.35) 1px, transparent 0),
+        radial-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 0),
+        radial-gradient(rgba(0, 0, 0, 0.5) 1px, transparent 0);
+      background-size: 18px 18px, 13px 13px, 9px 9px;
+      background-position: 0 0, 6px 8px, 3px 4px;
+      animation: grainShift 0.35s steps(3) infinite;
     }
     @keyframes grainShift {
       0% { transform: translate(0, 0); }
-      50% { transform: translate(-1.5%, 1%); }
-      100% { transform: translate(1%, -1.5%); }
+      33% { transform: translate(-1.5%, 1%); }
+      66% { transform: translate(1%, -1.5%); }
+      100% { transform: translate(-0.8%, -0.8%); }
+    }
+    .vignette-overlay {
+      position: fixed; inset: 0; pointer-events: none; z-index: 997;
+      box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.85);
     }
 
     /* 2. ЗОЛОТЫЕ ПЫЛИНКИ / ИСКРЫ НА ФОНЕ */
     #goldEmbers {
       position: fixed; inset: 0; width: 100%; height: 100%;
-      pointer-events: none; z-index: 0;
+      pointer-events: none; z-index: 1;
     }
 
-    .container { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
+    .container { position: relative; z-index: 2; max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
 
     /* 3. ДЫХАНИЕ ПЕЧАТИ AG! */
     .seal-wrapper { display: flex; justify-content: center; margin-bottom: 24px; }
@@ -71,8 +78,8 @@
       animation: sealPulse 4.5s ease-in-out infinite;
     }
     @keyframes sealPulse {
-      0%, 100% { box-shadow: 0 0 28px rgba(214, 182, 133, 0.16), inset 0 0 12px rgba(214, 182, 133, 0.08); transform: scale(1); }
-      50% { box-shadow: 0 0 46px rgba(214, 182, 133, 0.34), inset 0 0 18px rgba(214, 182, 133, 0.18); transform: scale(1.018); }
+      0%, 100% { box-shadow: 0 0 28px rgba(214, 182, 133, 0.18), inset 0 0 12px rgba(214, 182, 133, 0.08); transform: scale(1); }
+      50% { box-shadow: 0 0 48px rgba(214, 182, 133, 0.38), inset 0 0 18px rgba(214, 182, 133, 0.18); transform: scale(1.02); }
     }
     .seal-fallback {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -85,10 +92,10 @@
     h1 {
       font-family: var(--font-title); color: var(--accent-gold); text-align: center;
       font-size: 24px; letter-spacing: 3px; margin-bottom: 22px; font-weight: 700;
-      text-shadow: 0 2px 18px rgba(214, 182, 133, 0.22);
+      text-shadow: 0 2px 18px rgba(214, 182, 133, 0.24);
     }
     .manifesto-box {
-      background: rgba(18, 18, 18, 0.92); border: 1px solid var(--border-line);
+      background: rgba(18, 18, 18, 0.88); border: 1px solid var(--border-line);
       border-radius: 14px; padding: 22px 24px; margin-bottom: 26px;
       backdrop-filter: blur(4px);
     }
@@ -110,7 +117,7 @@
     }
     .btn-ag::after {
       content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
-      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.46) 50%, transparent 100%);
       animation: goldShimmer 5.5s infinite;
     }
     .btn-ag:nth-child(2)::after { animation-delay: 1.1s; }
@@ -126,7 +133,7 @@
     }
 
     .bio-card {
-      background: var(--bg-card); border-left: 3px solid var(--accent-gold);
+      background: rgba(18, 18, 18, 0.9); border-left: 3px solid var(--accent-gold);
       padding: 18px 20px; border-radius: 0 12px 12px 0; margin-bottom: 34px;
     }
     .bio-en { font-size: 15px; font-weight: 600; color: var(--text-main); margin-bottom: 10px; }
@@ -164,13 +171,13 @@
     /* ВИНИЛОВЫЙ ПЛЕЕР С ВРАЩЕНИЕМ ПЛАСТИНКИ */
     .audio-box { display: flex; flex-direction: column; gap: 14px; }
     .vinyl-card {
-      background: var(--bg-card); border: 1px solid var(--border-line);
+      background: rgba(18, 18, 18, 0.92); border: 1px solid var(--border-line);
       border-radius: 14px; padding: 14px; display: flex; gap: 14px; align-items: center;
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
     .vinyl-card.is-playing {
       border-color: var(--accent-gold);
-      box-shadow: 0 0 24px rgba(214, 182, 133, 0.16);
+      box-shadow: 0 0 24px rgba(214, 182, 133, 0.18);
     }
     .vinyl-disc-wrap { position: relative; width: 78px; height: 78px; flex-shrink: 0; }
     .vinyl-cover {
@@ -180,7 +187,7 @@
     }
     .vinyl-card.is-playing .vinyl-cover {
       border-radius: 50%;
-      box-shadow: 0 0 16px rgba(214, 182, 133, 0.35);
+      box-shadow: 0 0 16px rgba(214, 182, 133, 0.38);
       animation: spinVinyl 7s linear infinite;
     }
     .vinyl-card.is-playing .vinyl-disc-wrap::after {
@@ -224,6 +231,7 @@
 </head>
 <body>
   <div class="film-grain" aria-hidden="true"></div>
+  <div class="vignette-overlay" aria-hidden="true"></div>
   <canvas id="goldEmbers" aria-hidden="true"></canvas>
 
   <div class="container">
@@ -249,10 +257,10 @@
     </div>
 
     <div class="links-stack reveal">
-      <a class="btn-ag" href="https://t.me" target="_blank" rel="noopener">👽 AG! ARCHIVE: TG CHANNEL</a>
-      <a class="btn-ag" href="https://instagram.com" target="_blank" rel="noopener">🔥 AG! PORTFOLIO: INSTAGRAM</a>
-      <a class="btn-ag" href="https://pinterest.com" target="_blank" rel="noopener">📌 AG! PORTFOLIO: PINTEREST</a>
-      <a class="btn-ag" href="https://oneeyeland.com" target="_blank" rel="noopener">🎨 AG! : ONEEYELAND PORTFOLIO</a>
+      <a class="btn-ag" href="https://t.me/aguniverseart" target="_blank" rel="noopener">👽 AG! ARCHIVE: TG CHANNEL</a>
+      <a class="btn-ag" href="https://www.instagram.com/aguniverseart" target="_blank" rel="noopener">🔥 AG! PORTFOLIO: INSTAGRAM</a>
+      <a class="btn-ag" href="https://www.pinterest.com/aguniverseart/" target="_blank" rel="noopener">📌 AG! PORTFOLIO: PINTEREST</a>
+      <a class="btn-ag" href="https://oneeyeland.com/member/member_portfolio.php?pgrid=189567" target="_blank" rel="noopener">🎨 AG! : ONEEYELAND PORTFOLIO</a>
     </div>
 
     <div class="bio-card reveal">
@@ -335,22 +343,22 @@
     }
     function fmtTime(sec) {
       if (isNaN(sec)) return '--:--';
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
+      var m = Math.floor(sec / 60);
+      var s = Math.floor(sec % 60);
       return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
     }
     function setDuration(n) {
       document.getElementById('dur' + n).textContent = fmtTime(document.getElementById('audio' + n).duration);
     }
     function updateProgress(n) {
-      const a = document.getElementById('audio' + n);
+      var a = document.getElementById('audio' + n);
       if (a.duration) {
         document.getElementById('seek' + n).value = (a.currentTime / a.duration) * 100;
         document.getElementById('cur' + n).textContent = fmtTime(a.currentTime);
       }
     }
     function seekTrack(n, val) {
-      const a = document.getElementById('audio' + n);
+      var a = document.getElementById('audio' + n);
       if (a.duration) a.currentTime = (val / 100) * a.duration;
     }
     function resetTrack(n) {
@@ -360,22 +368,19 @@
       document.getElementById('cur' + n).textContent = '00:00';
     }
     function toggleTrack(n) {
-      const current = document.getElementById('audio' + n);
-      const btn = document.getElementById('btn' + n);
-      const card = document.getElementById('card' + n);
-      const tracks = new Array(1, 2);
-      tracks.forEach(i => {
-        if (i !== n) {
-          document.getElementById('audio' + i).pause();
-          document.getElementById('btn' + i).textContent = '▶';
-          document.getElementById('card' + i).classList.remove('is-playing');
-        }
-      });
+      var current = document.getElementById('audio' + n);
+      var btn = document.getElementById('btn' + n);
+      var card = document.getElementById('card' + n);
+      var other = (n === 1) ? 2 : 1;
+      document.getElementById('audio' + other).pause();
+      document.getElementById('btn' + other).textContent = '▶';
+      document.getElementById('card' + other).classList.remove('is-playing');
+
       if (current.paused) {
-        current.play().then(() => {
+        current.play().then(function() {
           btn.textContent = '❚❚';
           card.classList.add('is-playing');
-        }).catch(() => {
+        }).catch(function() {
           alert('Залий файл track' + n + '.mp3 в папку на GitHub, старик!');
         });
       } else {
@@ -385,39 +390,39 @@
       }
     }
 
-    /* ПЛАВНОЕ ПРОЯВЛЕНИЕ ПРИ СКРОЛЛЕ */
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
         if (entry.isIntersecting) entry.target.classList.add('visible');
       });
     }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
 
-    /* ЗОЛОТЫЕ ПЫЛИНКИ / ИСКРЫ НА ФОНЕ */
     (function() {
-      const canvas = document.getElementById('goldEmbers');
-      const ctx = canvas.getContext('2d');
-      let w, h;
-      const embers = new Array();
+      var canvas = document.getElementById('goldEmbers');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var w, h;
+      var embers = new Array();
       function resize() {
         w = canvas.width = window.innerWidth;
         h = canvas.height = window.innerHeight;
       }
       window.addEventListener('resize', resize);
       resize();
-      for (let i = 0; i < 24; i++) {
+      for (var i = 0; i < 36; i++) {
         embers.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 1.6 + 0.5,
-          vy: -(Math.random() * 0.35 + 0.12),
-          vx: (Math.random() - 0.5) * 0.2,
-          a: Math.random() * 0.5 + 0.15
+          r: Math.random() * 2.2 + 0.9,
+          vy: -(Math.random() * 0.45 + 0.18),
+          vx: (Math.random() - 0.5) * 0.25,
+          a: Math.random() * 0.65 + 0.3
         });
       }
       function draw() {
         ctx.clearRect(0, 0, w, h);
-        for (let p of embers) {
+        for (var i = 0; i < embers.length; i++) {
+          var p = embers.at(i);
           p.y += p.vy;
           p.x += p.vx;
           if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
@@ -425,13 +430,8 @@
           if (p.x > w + 10) p.x = -10;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = 'rgba(214, 182, 133, ' + p.a + ')';
+          ctx.fillStyle = 'rgba(235, 208, 163, ' + p.a + ')';
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = 'rgba(214, 182, 133, 0.85)';
           ctx.fill();
         }
-        requestAnimationFrame(draw);
-      }
-      draw();
-    })();
-  </script>
-</body>
-</html>
