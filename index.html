@@ -146,7 +146,7 @@
     .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border-line); }
 
     /* 5. ПЛАВНОЕ ПРОЯВЛЕНИЕ ПРИ СКРОЛЛЕ */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal { opacity: 1; transform: translateY(0); }; transition: opacity 0.65s ease, transform 0.65s ease; }
     .reveal.visible { opacity: 1; transform: translateY(0); }
 
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -257,10 +257,10 @@
     </div>
 
     <div class="links-stack reveal">
-      <a class="btn-ag" href="https://t.me/aguniverseart" target="_blank" rel="noopener">👽 AG! ARCHIVE: TG CHANNEL</a>
-      <a class="btn-ag" href="https://www.instagram.com/aguniverseart" target="_blank" rel="noopener">🔥 AG! PORTFOLIO: INSTAGRAM</a>
-      <a class="btn-ag" href="https://www.pinterest.com/aguniverseart/" target="_blank" rel="noopener">📌 AG! PORTFOLIO: PINTEREST</a>
-      <a class="btn-ag" href="https://oneeyeland.com/member/member_portfolio.php?pgrid=189567" target="_blank" rel="noopener">🎨 AG! : ONEEYELAND PORTFOLIO</a>
+      <a class="btn-ag" href="https://t.me" target="_blank" rel="noopener">👽 AG! ARCHIVE: TG CHANNEL</a>
+      <a class="btn-ag" href="https://instagram.com" target="_blank" rel="noopener">🔥 AG! PORTFOLIO: INSTAGRAM</a>
+      <a class="btn-ag" href="https://pinterest.com" target="_blank" rel="noopener">📌 AG! PORTFOLIO: PINTEREST</a>
+      <a class="btn-ag" href="https://oneeyeland.com" target="_blank" rel="noopener">🎨 AG! : ONEEYELAND PORTFOLIO</a>
     </div>
 
     <div class="bio-card reveal">
@@ -286,7 +286,6 @@
 
     <div class="section-title reveal">AG! Cinematic Audio Art</div>
     <div class="audio-box reveal">
-      <!-- СИНГЛ 1 (обложка cover1.webp, трек track1.mp3) -->
       <div class="vinyl-card" id="card1">
         <div class="vinyl-disc-wrap">
           <img src="cover1.webp" alt="Cover 1" class="vinyl-cover" onerror="this.src='logo.webp'" />
@@ -305,7 +304,6 @@
         </div>
       </div>
 
-      <!-- СИНГЛ 2 (обложка cover2.webp, трек track2.mp3) -->
       <div class="vinyl-card" id="card2">
         <div class="vinyl-disc-wrap">
           <img src="cover2.webp" alt="Cover 2" class="vinyl-cover" onerror="this.src='logo.webp'" />
@@ -390,13 +388,6 @@
       }
     }
 
-    var observer = new IntersectionObserver(function(entries) {
-      entries.forEach(function(entry) {
-        if (entry.isIntersecting) entry.target.classList.add('visible');
-      });
-    }, { threshold: 0.08 });
-    document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
-
     (function() {
       var canvas = document.getElementById('goldEmbers');
       if (!canvas) return;
@@ -409,14 +400,14 @@
       }
       window.addEventListener('resize', resize);
       resize();
-      for (var i = 0; i < 36; i++) {
+      for (var i = 0; i < 42; i++) {
         embers.push({
           x: Math.random() * w,
           y: Math.random() * h,
-          r: Math.random() * 2.2 + 0.9,
-          vy: -(Math.random() * 0.45 + 0.18),
-          vx: (Math.random() - 0.5) * 0.25,
-          a: Math.random() * 0.65 + 0.3
+          r: Math.random() * 2.8 + 1.2,
+          vy: -(Math.random() * 0.5 + 0.2),
+          vx: (Math.random() - 0.5) * 0.3,
+          a: Math.random() * 0.7 + 0.3
         });
       }
       function draw() {
@@ -431,7 +422,14 @@
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = 'rgba(235, 208, 163, ' + p.a + ')';
-          ctx.shadowBlur = 10;
-          ctx.shadowColor = 'rgba(214, 182, 133, 0.85)';
+          ctx.shadowBlur = 12;
+          ctx.shadowColor = 'rgba(214, 182, 133, 0.95)';
           ctx.fill();
         }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+  </script>
+</body>
+</html>
