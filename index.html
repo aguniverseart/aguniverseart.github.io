@@ -83,22 +83,6 @@
       display: flex; align-items: center; gap: 12px;
     }
     .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border-line); }
-    .audio-box {
-      background: var(--bg-card); border: 1px solid var(--border-line);
-      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
-    }
-    .track-row {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 10px 12px; background: rgba(255, 255, 255, 0.02);
-      border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    .track-info { flex: 1; min-width: 0; }
-    .track-name { font-size: 14px; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .track-sub { font-size: 12px; color: var(--text-muted); }
-    .play-btn {
-      background: var(--accent-gold); color: var(--text-on-gold); border: none;
-      border-radius: 50%; width: 38px; height: 38px; font-weight: 700; cursor: pointer; flex-shrink: 0;
-    }
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .art-slot {
       position: relative; aspect-ratio: 9 / 16; background: var(--bg-card);
@@ -115,6 +99,30 @@
     .video-box { background: var(--bg-card); border: 1px solid var(--border-line); border-radius: 14px; overflow: hidden; }
     .video-box video { width: 100%; display: block; max-height: 520px; object-fit: cover; }
     .video-note { padding: 12px 16px; font-size: 12.5px; color: var(--text-muted); text-align: center; }
+    /* ВИНИЛОВЫЙ ПЛЕЕР AG! SINGLE */
+    .audio-box { display: flex; flex-direction: column; gap: 14px; }
+    .vinyl-card {
+      background: var(--bg-card); border: 1px solid var(--border-line);
+      border-radius: 14px; padding: 14px; display: flex; gap: 14px; align-items: center;
+    }
+    .vinyl-cover {
+      width: 78px; height: 78px; border-radius: 10px; object-fit: cover;
+      border: 1px solid var(--accent-gold); flex-shrink: 0; background: #191611;
+    }
+    .vinyl-body { flex: 1; min-width: 0; }
+    .vinyl-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .track-title-wrap { min-width: 0; }
+    .track-name { font-size: 14.5px; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-sub { font-size: 11.5px; color: var(--text-muted); }
+    .play-btn {
+      background: var(--accent-gold); color: var(--text-on-gold); border: none;
+      border-radius: 50%; width: 38px; height: 38px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .seek-bar {
+      width: 100%; accent-color: var(--accent-gold); height: 4px; cursor: pointer;
+      background: rgba(214, 182, 133, 0.2); border-radius: 4px; display: block; margin-bottom: 4px;
+    }
+    .time-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
     .lightbox {
       display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94);
       z-index: 999; align-items: center; justify-content: center; padding: 20px;
@@ -172,7 +180,6 @@
       <div class="art-slot" onclick="openLightbox('art5.webp')"><img src="art5.webp" alt="AG! 05" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 05<br><small>art5.webp</small></div>'"></div>
       <div class="art-slot" onclick="openLightbox('art6.webp')"><img src="art6.webp" alt="AG! 06" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 06<br><small>art6.webp</small></div>'"></div>
     </div>
-
     <div class="section-title">Cinema Motion / Kino-Real</div>
     <div class="video-box">
       <video src="video.mp4" autoplay loop muted playsinline></video>
@@ -181,21 +188,38 @@
 
     <div class="section-title">AG! Cinematic Audio Art</div>
     <div class="audio-box">
-      <div class="track-row">
-        <div class="track-info">
-          <div class="track-name">01. AG! — Enigmatic</div>
-          <div class="track-sub">AG! Sound • Original Track</div>
+      <!-- СИНГЛ 1 (обложка cover1.webp, трек track1.mp3) -->
+      <div class="vinyl-card">
+        <img src="cover1.webp" alt="Cover 1" class="vinyl-cover" onerror="this.src='logo.webp'">
+        <div class="vinyl-body">
+          <div class="vinyl-top">
+            <div class="track-title-wrap">
+              <div class="track-name">01. AG! — Enigmatic</div>
+              <div class="track-sub">AG! Sound • Original Single</div>
+            </div>
+            <button class="play-btn" id="btn1" onclick="toggleTrack(1)">▶</button>
+          </div>
+          <input type="range" class="seek-bar" id="seek1" value="0" min="0" max="100" oninput="seekTrack(1, this.value)">
+          <div class="time-row"><span id="cur1">00:00</span><span id="dur1">--:--</span></div>
+          <audio id="audio1" src="track1.mp3" preload="metadata" ontimeupdate="updateProgress(1)" onloadedmetadata="setDuration(1)" onended="resetTrack(1)"></audio>
         </div>
-        <button class="play-btn" onclick="toggleTrack('audio1', this)">▶</button>
-        <audio id="audio1" src="track1.mp3"></audio>
       </div>
-      <div class="track-row">
-        <div class="track-info">
-          <div class="track-name">02. Grim Folklore Underground</div>
-          <div class="track-sub">AG! Sound • track2.mp3</div>
+
+      <!-- СИНГЛ 2 (обложка cover2.webp, трек track2.mp3) -->
+      <div class="vinyl-card">
+        <img src="cover2.webp" alt="Cover 2" class="vinyl-cover" onerror="this.src='logo.webp'">
+        <div class="vinyl-body">
+          <div class="vinyl-top">
+            <div class="track-title-wrap">
+              <div class="track-name">02. AG! — Balkan Punk</div>
+              <div class="track-sub">AG! Sound • Original Single</div>
+            </div>
+            <button class="play-btn" id="btn2" onclick="toggleTrack(2)">▶</button>
+          </div>
+          <input type="range" class="seek-bar" id="seek2" value="0" min="0" max="100" oninput="seekTrack(2, this.value)">
+          <div class="time-row"><span id="cur2">00:00</span><span id="dur2">--:--</span></div>
+          <audio id="audio2" src="track2.mp3" preload="metadata" ontimeupdate="updateProgress(2)" onloadedmetadata="setDuration(2)" onended="resetTrack(2)"></audio>
         </div>
-        <button class="play-btn" onclick="toggleTrack('audio2', this)">▶</button>
-        <audio id="audio2" src="track2.mp3"></audio>
       </div>
     </div>
 
@@ -215,13 +239,43 @@
     function closeLightbox() {
       document.getElementById('lightbox').classList.remove('active');
     }
-    function toggleTrack(id, btn) {
-      const current = document.getElementById(id);
-      document.querySelectorAll('audio').forEach(a => { if (a !== current) a.pause(); });
-      document.querySelectorAll('.play-btn').forEach(b => { if (b !== btn) b.textContent = '▶'; });
+    function fmtTime(sec) {
+      if (isNaN(sec)) return '--:--';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+    function setDuration(n) {
+      document.getElementById('dur' + n).textContent = fmtTime(document.getElementById('audio' + n).duration);
+    }
+    function updateProgress(n) {
+      const a = document.getElementById('audio' + n);
+      if (a.duration) {
+        document.getElementById('seek' + n).value = (a.currentTime / a.duration) * 100;
+        document.getElementById('cur' + n).textContent = fmtTime(a.currentTime);
+      }
+    }
+    function seekTrack(n, val) {
+      const a = document.getElementById('audio' + n);
+      if (a.duration) { a.currentTime = (val / 100) * a.duration; }
+    }
+    function resetTrack(n) {
+      document.getElementById('btn' + n).textContent = '▶';
+      document.getElementById('seek' + n).value = 0;
+      document.getElementById('cur' + n).textContent = '00:00';
+    }
+    function toggleTrack(n) {
+      const current = document.getElementById('audio' + n);
+      const btn = document.getElementById('btn' + n);
+      [1, 2].forEach(i => {
+        if (i !== n) {
+          document.getElementById('audio' + i).pause();
+          document.getElementById('btn' + i).textContent = '▶';
+        }
+      });
       if (current.paused) {
         current.play().then(() => { btn.textContent = '❚❚'; }).catch(() => {
-          alert('Залей файл ' + id.replace('audio', 'track') + '.mp3 в папку на GitHub, старик!');
+          alert('Залей файл track' + n + '.mp3 в папку на GitHub, старик!');
         });
       } else {
         current.pause();
