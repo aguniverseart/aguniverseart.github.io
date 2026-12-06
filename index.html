@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AG! UNIVERSE | Dark Gothic • Art House • Audio Art</title>
+  <meta name="description" content="Alexander | Creator of AG! Brand. Conceptual Digital Art House, Dark Baroque, Surrealism & Cinematic Audio Art." />
+
+  <!-- ВСТАВЬ МЕТА-ТЕГ PINTEREST НИЖЕ ЭТОЙ СТРОКИ КОГДА БУДЕШЬ ПОДТВЕРЖДАТЬ САЙТ -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ПУЛЬТ УПРАВЛЕНИЯ ЦВЕТАМИ AG! */
+    :root {
+      --bg-page: #080808;
+      --bg-card: #121212;
+      --accent-gold: #d6b685;
+      --accent-hover: #ebd0a3;
+      --text-main: #ede6d8;
+      --text-muted: #9e9689;
+      --text-on-gold: #0b0b0b;
+      --border-line: rgba(214, 182, 133, 0.25);
+      --font-title: 'Cinzel', serif;
+      --font-manifesto: 'Cormorant Garamond', serif;
+      --font-ui: 'Inter', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      font-family: var(--font-ui);
+      line-height: 1.6;
+      min-height: 100vh;
+      background-image: radial-gradient(circle at 50% 0%, rgba(214, 182, 133, 0.09) 0%, transparent 60%);
+    }
+    .container { max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
+    .seal-wrapper { display: flex; justify-content: center; margin-bottom: 24px; }
+    .seal-img, .seal-fallback {
+      width: 148px; height: 148px; border-radius: 50%; object-fit: cover;
+      border: 1px solid var(--accent-gold); box-shadow: 0 0 35px rgba(214, 182, 133, 0.16);
+    }
+    .seal-fallback {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      background: radial-gradient(circle, #1c1812 0%, #090909 100%);
+      font-family: var(--font-title); color: var(--accent-gold); text-align: center; letter-spacing: 2px;
+    }
+    .seal-fallback span { font-size: 36px; font-weight: 700; line-height: 1; }
+    .seal-fallback small { font-size: 9px; margin-top: 6px; opacity: 0.8; }
+    h1 {
+      font-family: var(--font-title); color: var(--accent-gold); text-align: center;
+      font-size: 24px; letter-spacing: 3px; margin-bottom: 22px; font-weight: 700;
+    }
+    .manifesto-box {
+      background: var(--bg-card); border: 1px solid var(--border-line);
+      border-radius: 14px; padding: 22px 24px; margin-bottom: 26px;
+    }
+    .manifesto-en {
+      font-family: var(--font-manifesto); font-style: italic; font-size: 20px; line-height: 1.45;
+      color: var(--text-main); margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border-line);
+    }
+    .manifesto-ru { font-size: 14.5px; color: var(--text-muted); line-height: 1.55; }
+    .links-stack { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
+    .btn-ag {
+      display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+      padding: 16px 20px; background-color: var(--accent-gold); color: var(--text-on-gold);
+      text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 1px;
+      text-transform: uppercase; border-radius: 12px; transition: transform 0.18s ease, background-color 0.18s ease;
+    }
+    .btn-ag:hover, .btn-ag:active { background-color: var(--accent-hover); transform: translateY(-2px); }
+    .bio-card {
+      background: var(--bg-card); border-left: 3px solid var(--accent-gold);
+      padding: 18px 20px; border-radius: 0 12px 12px 0; margin-bottom: 34px;
+    }
+    .bio-en { font-size: 15px; font-weight: 600; color: var(--text-main); margin-bottom: 10px; }
+    .bio-ru { font-size: 14px; color: var(--accent-gold); }
+    .section-title {
+      font-family: var(--font-title); color: var(--accent-gold); font-size: 16px;
+      letter-spacing: 2.5px; text-transform: uppercase; margin: 34px 0 16px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border-line); }
+    .audio-box {
+      background: var(--bg-card); border: 1px solid var(--border-line);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .track-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 12px; background: rgba(255, 255, 255, 0.02);
+      border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .track-info { flex: 1; min-width: 0; }
+    .track-name { font-size: 14px; font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-sub { font-size: 12px; color: var(--text-muted); }
+    .play-btn {
+      background: var(--accent-gold); color: var(--text-on-gold); border: none;
+      border-radius: 50%; width: 38px; height: 38px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+    }
+    .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .art-slot {
+      position: relative; aspect-ratio: 9 / 16; background: var(--bg-card);
+      border: 1px solid var(--border-line); border-radius: 12px; overflow: hidden;
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .art-slot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .art-slot:hover img { transform: scale(1.04); }
+    .art-placeholder {
+      text-align: center; padding: 14px; color: var(--text-muted);
+      font-family: var(--font-title); font-size: 12px; letter-spacing: 1.5px;
+    }
+    .art-placeholder b { display: block; color: var(--accent-gold); font-size: 18px; margin-bottom: 6px; }
+    .video-box { background: var(--bg-card); border: 1px solid var(--border-line); border-radius: 14px; overflow: hidden; }
+    .video-box video { width: 100%; display: block; max-height: 520px; object-fit: cover; }
+    .video-note { padding: 12px 16px; font-size: 12.5px; color: var(--text-muted); text-align: center; }
+    .lightbox {
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94);
+      z-index: 999; align-items: center; justify-content: center; padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 90vh; border-radius: 8px; border: 1px solid var(--accent-gold); }
+    .lightbox-close {
+      position: absolute; top: 18px; right: 22px; color: var(--accent-gold);
+      font-size: 32px; cursor: pointer; background: none; border: none;
+    }
+    footer { text-align: center; margin-top: 48px; font-size: 12px; color: var(--text-muted); letter-spacing: 1.5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="seal-wrapper">
+      <img src="logo.webp" alt="AG! Gothic Art House Seal" class="seal-img"
+           onerror="this.style.display='none'; document.getElementById('sealFallback').style.display='flex';" />
+      <div id="sealFallback" class="seal-fallback" style="display:none;">
+        <span>AG!</span>
+        <small>ART HOUSE</small>
+      </div>
+    </div>
+
+    <h1>WELCOME TO THE AG! UNIVERSE</h1>
+
+    <div class="manifesto-box">
+      <p class="manifesto-en">
+        This is a Russian underground art house community. Raw analog music tracks, cyber-gothic concepts, and grim folklore aesthetics.<br><br>
+        Scroll down to enter the main channel. Art needs no translation.
+      </p>
+      <p class="manifesto-ru">
+        Для своих: ТГ-канал и Инста живые — веду от души. Залетай на базу, бро, арт не требует перевода. Эстетика тёмных миров без чужой цензуры.
+      </p>
+    </div>
+
+    <div class="links-stack">
+      <a class="btn-ag" href="https://t.me/aguniverseart" target="_blank" rel="noopener">👽 AG! ARCHIVE: TG CHANNEL</a>
+      <a class="btn-ag" href="https://www.instagram.com/aguniverseart" target="_blank" rel="noopener">🔥 AG! PORTFOLIO: INSTAGRAM</a>
+      <a class="btn-ag" href="https://www.pinterest.com/aguniverseart/" target="_blank" rel="noopener">📌 AG! PORTFOLIO: PINTEREST</a>
+      <a class="btn-ag" href="https://oneeyeland.com/member/member_portfolio.php?pgrid=189567" target="_blank" rel="noopener">🎨 AG! : ONEEYELAND PORTFOLIO</a>
+    </div>
+
+    <div class="bio-card">
+      <p class="bio-en">Alexander | Creator of AG! Brand. Conceptual Digital Art House, Dark Baroque, Surrealism &amp; Cinematic Audio Art. Official account.</p>
+      <p class="bio-ru">Александр | Создатель бренда AG!. Концептуальный цифровой арт-хаус, тёмное барокко, сюрреализм и кинематографичное аудиоискусство. Официальный аккаунт.</p>
+    </div>
+
+    <div class="section-title">Selected Visual Archive</div>
+    <div class="gallery-grid">
+      <div class="art-slot" onclick="openLightbox('art1.webp')"><img src="art1.webp" alt="AG! 01" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 01<br><small>art1.webp</small></div>'"></div>
+      <div class="art-slot" onclick="openLightbox('art2.webp')"><img src="art2.webp" alt="AG! 02" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 02<br><small>art2.webp</small></div>'"></div>
+      <div class="art-slot" onclick="openLightbox('art3.webp')"><img src="art3.webp" alt="AG! 03" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 03<br><small>art3.webp</small></div>'"></div>
+      <div class="art-slot" onclick="openLightbox('art4.webp')"><img src="art4.webp" alt="AG! 04" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 04<br><small>art4.webp</small></div>'"></div>
+      <div class="art-slot" onclick="openLightbox('art5.webp')"><img src="art5.webp" alt="AG! 05" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 05<br><small>art5.webp</small></div>'"></div>
+      <div class="art-slot" onclick="openLightbox('art6.webp')"><img src="art6.webp" alt="AG! 06" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 06<br><small>art6.webp</small></div>'"></div>
+    </div>
+
+    <div class="section-title">Cinema Motion / Kino-Real</div>
+    <div class="video-box">
+      <video src="video.mp4" autoplay loop muted playsinline></video>
+      <div class="video-note">AG! Motion Archive • Upload <b>video.mp4</b> to activate</div>
+    </div>
+
+    <div class="section-title">AG! Cinematic Audio Art</div>
+    <div class="audio-box">
+      <div class="track-row">
+        <div class="track-info">
+          <div class="track-name">01. Dark Baroque Ritual (Raw Analog)</div>
+          <div class="track-sub">AG! Sound • track1.mp3</div>
+        </div>
+        <button class="play-btn" onclick="toggleTrack('audio1', this)">▶</button>
+        <audio id="audio1" src="track1.mp3"></audio>
+      </div>
+      <div class="track-row">
+        <div class="track-info">
+          <div class="track-name">02. Grim Folklore Underground</div>
+          <div class="track-sub">AG! Sound • track2.mp3</div>
+        </div>
+        <button class="play-btn" onclick="toggleTrack('audio2', this)">▶</button>
+        <audio id="audio2" src="track2.mp3"></audio>
+      </div>
+    </div>
+
+    <footer>© AG! UNIVERSE ART • GOTHIC ART HOUSE</footer>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">×</button>
+    <img id="lightboxImg" src="" alt="AG! Fullscreen Art">
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+    function toggleTrack(id, btn) {
+      const current = document.getElementById(id);
+      document.querySelectorAll('audio').forEach(a => { if (a !== current) a.pause(); });
+      document.querySelectorAll('.play-btn').forEach(b => { if (b !== btn) b.textContent = '▶'; });
+      if (current.paused) {
+        current.play().then(() => { btn.textContent = '❚❚'; }).catch(() => {
+          alert('Залей файл ' + id.replace('audio', 'track') + '.mp3 в папку на GitHub, старик!');
+        });
+      } else {
+        current.pause();
+        btn.textContent = '▶';
+      }
+    }
+  </script>
+</body>
+</html>
