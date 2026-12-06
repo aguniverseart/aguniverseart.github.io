@@ -9,8 +9,8 @@
   <!-- ВСТАВЬ МЕТА-ТЕГ PINTEREST НИЖЕ ЭТОЙ СТРОКИ КОГДА БУДЕШЬ ПОДТВЕРЖДАТЬ САЙТ -->
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
 
   <style>
     /* ПУЛЬТ УПРАВЛЕНИЯ ЦВЕТАМИ AG! */
@@ -35,13 +35,44 @@
       font-family: var(--font-ui);
       line-height: 1.6;
       min-height: 100vh;
-      background-image: radial-gradient(circle at 50% 0%, rgba(214, 182, 133, 0.09) 0%, transparent 60%);
+      overflow-x: hidden;
+      background-image: radial-gradient(circle at 50% 0%, rgba(214, 182, 133, 0.11) 0%, transparent 62%);
     }
-    .container { max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
+
+    /* 1. АНАЛОГОВОЕ 35ММ ПЛЁНОЧНОЕ ЗЕРНО */
+    .film-grain {
+      position: fixed; inset: -50%; width: 200%; height: 200%;
+      pointer-events: none; z-index: 998; opacity: 0.045;
+      background-image: radial-gradient(rgba(214, 182, 133, 0.22) 1px, transparent 0),
+                        radial-gradient(rgba(255, 255, 255, 0.15) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+      animation: grainShift 0.45s steps(2) infinite;
+    }
+    @keyframes grainShift {
+      0% { transform: translate(0, 0); }
+      50% { transform: translate(-1.5%, 1%); }
+      100% { transform: translate(1%, -1.5%); }
+    }
+
+    /* 2. ЗОЛОТЫЕ ПЫЛИНКИ / ИСКРЫ НА ФОНЕ */
+    #goldEmbers {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 0;
+    }
+
+    .container { position: relative; z-index: 1; max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
+
+    /* 3. ДЫХАНИЕ ПЕЧАТИ AG! */
     .seal-wrapper { display: flex; justify-content: center; margin-bottom: 24px; }
     .seal-img, .seal-fallback {
       width: 148px; height: 148px; border-radius: 50%; object-fit: cover;
-      border: 1px solid var(--accent-gold); box-shadow: 0 0 35px rgba(214, 182, 133, 0.16);
+      border: 1px solid var(--accent-gold);
+      animation: sealPulse 4.5s ease-in-out infinite;
+    }
+    @keyframes sealPulse {
+      0%, 100% { box-shadow: 0 0 28px rgba(214, 182, 133, 0.16), inset 0 0 12px rgba(214, 182, 133, 0.08); transform: scale(1); }
+      50% { box-shadow: 0 0 46px rgba(214, 182, 133, 0.34), inset 0 0 18px rgba(214, 182, 133, 0.18); transform: scale(1.018); }
     }
     .seal-fallback {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -50,27 +81,50 @@
     }
     .seal-fallback span { font-size: 36px; font-weight: 700; line-height: 1; }
     .seal-fallback small { font-size: 9px; margin-top: 6px; opacity: 0.8; }
+
     h1 {
       font-family: var(--font-title); color: var(--accent-gold); text-align: center;
       font-size: 24px; letter-spacing: 3px; margin-bottom: 22px; font-weight: 700;
+      text-shadow: 0 2px 18px rgba(214, 182, 133, 0.22);
     }
     .manifesto-box {
-      background: var(--bg-card); border: 1px solid var(--border-line);
+      background: rgba(18, 18, 18, 0.92); border: 1px solid var(--border-line);
       border-radius: 14px; padding: 22px 24px; margin-bottom: 26px;
+      backdrop-filter: blur(4px);
     }
     .manifesto-en {
       font-family: var(--font-manifesto); font-style: italic; font-size: 20px; line-height: 1.45;
       color: var(--text-main); margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border-line);
     }
     .manifesto-ru { font-size: 14.5px; color: var(--text-muted); line-height: 1.55; }
+    /* 4. МЕТАЛЛИЧЕСКИЙ БЛИК НА ЗОЛОТЫХ КНОПКАХ */
     .links-stack { display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; }
     .btn-ag {
+      position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
       padding: 16px 20px; background-color: var(--accent-gold); color: var(--text-on-gold);
       text-decoration: none; font-weight: 600; font-size: 14px; letter-spacing: 1px;
-      text-transform: uppercase; border-radius: 12px; transition: transform 0.18s ease, background-color 0.18s ease;
+      text-transform: uppercase; border-radius: 12px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .btn-ag:hover, .btn-ag:active { background-color: var(--accent-hover); transform: translateY(-2px); }
+    .btn-ag::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%;
+      background: linear-gradient(120deg, transparent 0%, rgba(255, 255, 255, 0.42) 50%, transparent 100%);
+      animation: goldShimmer 5.5s infinite;
+    }
+    .btn-ag:nth-child(2)::after { animation-delay: 1.1s; }
+    .btn-ag:nth-child(3)::after { animation-delay: 2.2s; }
+    .btn-ag:nth-child(4)::after { animation-delay: 3.3s; }
+    @keyframes goldShimmer {
+      0%, 72% { left: -120%; }
+      100% { left: 160%; }
+    }
+    .btn-ag:hover, .btn-ag:active {
+      background-color: var(--accent-hover); transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(214, 182, 133, 0.28);
+    }
+
     .bio-card {
       background: var(--bg-card); border-left: 3px solid var(--accent-gold);
       padding: 18px 20px; border-radius: 0 12px 12px 0; margin-bottom: 34px;
@@ -83,13 +137,20 @@
       display: flex; align-items: center; gap: 12px;
     }
     .section-title::after { content: ""; flex: 1; height: 1px; background: var(--border-line); }
+
+    /* 5. ПЛАВНОЕ ПРОЯВЛЕНИЕ ПРИ СКРОЛЛЕ */
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
     .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .art-slot {
       position: relative; aspect-ratio: 9 / 16; background: var(--bg-card);
       border: 1px solid var(--border-line); border-radius: 12px; overflow: hidden;
       cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .art-slot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .art-slot:hover { border-color: var(--accent-gold); box-shadow: 0 0 22px rgba(214, 182, 133, 0.18); }
+    .art-slot img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
     .art-slot:hover img { transform: scale(1.04); }
     .art-placeholder {
       text-align: center; padding: 14px; color: var(--text-muted);
@@ -99,15 +160,37 @@
     .video-box { background: var(--bg-card); border: 1px solid var(--border-line); border-radius: 14px; overflow: hidden; }
     .video-box video { width: 100%; display: block; max-height: 520px; object-fit: cover; }
     .video-note { padding: 12px 16px; font-size: 12.5px; color: var(--text-muted); text-align: center; }
-    /* ВИНИЛОВЫЙ ПЛЕЕР AG! SINGLE */
+
+    /* ВИНИЛОВЫЙ ПЛЕЕР С ВРАЩЕНИЕМ ПЛАСТИНКИ */
     .audio-box { display: flex; flex-direction: column; gap: 14px; }
     .vinyl-card {
       background: var(--bg-card); border: 1px solid var(--border-line);
       border-radius: 14px; padding: 14px; display: flex; gap: 14px; align-items: center;
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
+    .vinyl-card.is-playing {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 24px rgba(214, 182, 133, 0.16);
+    }
+    .vinyl-disc-wrap { position: relative; width: 78px; height: 78px; flex-shrink: 0; }
     .vinyl-cover {
       width: 78px; height: 78px; border-radius: 10px; object-fit: cover;
-      border: 1px solid var(--accent-gold); flex-shrink: 0; background: #191611;
+      border: 1px solid var(--accent-gold); background: #191611;
+      transition: border-radius 0.5s ease, box-shadow 0.5s ease;
+    }
+    .vinyl-card.is-playing .vinyl-cover {
+      border-radius: 50%;
+      box-shadow: 0 0 16px rgba(214, 182, 133, 0.35);
+      animation: spinVinyl 7s linear infinite;
+    }
+    .vinyl-card.is-playing .vinyl-disc-wrap::after {
+      content: ""; position: absolute; top: 50%; left: 50%; width: 14px; height: 14px;
+      transform: translate(-50%, -50%); border-radius: 50%;
+      background: #080808; border: 2px solid var(--accent-gold); pointer-events: none;
+    }
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
     .vinyl-body { flex: 1; min-width: 0; }
     .vinyl-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
@@ -117,12 +200,15 @@
     .play-btn {
       background: var(--accent-gold); color: var(--text-on-gold); border: none;
       border-radius: 50%; width: 38px; height: 38px; font-weight: 700; cursor: pointer; flex-shrink: 0;
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
+    .play-btn:hover { background: var(--accent-hover); transform: scale(1.06); }
     .seek-bar {
       width: 100%; accent-color: var(--accent-gold); height: 4px; cursor: pointer;
       background: rgba(214, 182, 133, 0.2); border-radius: 4px; display: block; margin-bottom: 4px;
     }
     .time-row { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
     .lightbox {
       display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.94);
       z-index: 999; align-items: center; justify-content: center; padding: 20px;
@@ -137,6 +223,9 @@
   </style>
 </head>
 <body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <canvas id="goldEmbers" aria-hidden="true"></canvas>
+
   <div class="container">
     <div class="seal-wrapper">
       <img src="logo.webp" alt="AG! Gothic Art House Seal" class="seal-img"
@@ -149,7 +238,7 @@
 
     <h1>WELCOME TO THE AG! UNIVERSE</h1>
 
-    <div class="manifesto-box">
+    <div class="manifesto-box reveal">
       <p class="manifesto-en">
         This is a Russian underground art house community. Raw analog music tracks, cyber-gothic concepts, and grim folklore aesthetics.<br><br>
         Scroll down to enter the main channel. Art needs no translation.
@@ -159,38 +248,41 @@
       </p>
     </div>
 
-    <div class="links-stack">
-      <a class="btn-ag" href="https://t.me/aguniverseart" target="_blank" rel="noopener">👽 AG! ARCHIVE: TG CHANNEL</a>
-      <a class="btn-ag" href="https://www.instagram.com/aguniverseart" target="_blank" rel="noopener">🔥 AG! PORTFOLIO: INSTAGRAM</a>
-      <a class="btn-ag" href="https://www.pinterest.com/aguniverseart/" target="_blank" rel="noopener">📌 AG! PORTFOLIO: PINTEREST</a>
-      <a class="btn-ag" href="https://oneeyeland.com/member/member_portfolio.php?pgrid=189567" target="_blank" rel="noopener">🎨 AG! : ONEEYELAND PORTFOLIO</a>
+    <div class="links-stack reveal">
+      <a class="btn-ag" href="https://t.me" target="_blank" rel="noopener">👽 AG! ARCHIVE: TG CHANNEL</a>
+      <a class="btn-ag" href="https://instagram.com" target="_blank" rel="noopener">🔥 AG! PORTFOLIO: INSTAGRAM</a>
+      <a class="btn-ag" href="https://pinterest.com" target="_blank" rel="noopener">📌 AG! PORTFOLIO: PINTEREST</a>
+      <a class="btn-ag" href="https://oneeyeland.com" target="_blank" rel="noopener">🎨 AG! : ONEEYELAND PORTFOLIO</a>
     </div>
 
-    <div class="bio-card">
-      <p class="bio-en">Alexander | Creator of AG! Brand. Conceptual Digital Art House, Dark Baroque, Surrealism &amp; Cinematic Audio Art. Official account.</p>
+    <div class="bio-card reveal">
+      <p class="bio-en">Alexander | Creator of AG! Brand. Conceptual Digital Art House, Dark Baroque, Surrealism & Cinematic Audio Art. Official account.</p>
       <p class="bio-ru">Александр | Создатель бренда AG!. Концептуальный цифровой арт-хаус, тёмное барокко, сюрреализм и кинематографичное аудиоискусство. Официальный аккаунт.</p>
     </div>
 
-    <div class="section-title">Selected Visual Archive</div>
-    <div class="gallery-grid">
-      <div class="art-slot" onclick="openLightbox('art1.webp')"><img src="art1.webp" alt="AG! 01" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 01<br><small>art1.webp</small></div>'"></div>
-      <div class="art-slot" onclick="openLightbox('art2.webp')"><img src="art2.webp" alt="AG! 02" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 02<br><small>art2.webp</small></div>'"></div>
-      <div class="art-slot" onclick="openLightbox('art3.webp')"><img src="art3.webp" alt="AG! 03" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 03<br><small>art3.webp</small></div>'"></div>
-      <div class="art-slot" onclick="openLightbox('art4.webp')"><img src="art4.webp" alt="AG! 04" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 04<br><small>art4.webp</small></div>'"></div>
-      <div class="art-slot" onclick="openLightbox('art5.webp')"><img src="art5.webp" alt="AG! 05" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 05<br><small>art5.webp</small></div>'"></div>
-      <div class="art-slot" onclick="openLightbox('art6.webp')"><img src="art6.webp" alt="AG! 06" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>AG!</b>SLOT 06<br><small>art6.webp</small></div>'"></div>
+    <div class="section-title reveal">Selected Visual Archive</div>
+    <div class="gallery-grid reveal">
+      <div class="art-slot" onclick="openLightbox('art1.webp')"><img src="art1.webp" alt="AG! 01" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>01</b>art1.webp</div>'" /></div>
+      <div class="art-slot" onclick="openLightbox('art2.webp')"><img src="art2.webp" alt="AG! 02" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>02</b>art2.webp</div>'" /></div>
+      <div class="art-slot" onclick="openLightbox('art3.webp')"><img src="art3.webp" alt="AG! 03" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>03</b>art3.webp</div>'" /></div>
+      <div class="art-slot" onclick="openLightbox('art4.webp')"><img src="art4.webp" alt="AG! 04" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>04</b>art4.webp</div>'" /></div>
+      <div class="art-slot" onclick="openLightbox('art5.webp')"><img src="art5.webp" alt="AG! 05" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>05</b>art5.webp</div>'" /></div>
+      <div class="art-slot" onclick="openLightbox('art6.webp')"><img src="art6.webp" alt="AG! 06" onerror="this.outerHTML='<div class=\'art-placeholder\'><b>06</b>art6.webp</div>'" /></div>
     </div>
-    <div class="section-title">Cinema Motion / Kino-Real</div>
-    <div class="video-box">
+
+    <div class="section-title reveal">Cinema Motion / Kino-Real</div>
+    <div class="video-box reveal">
       <video src="video.mp4" autoplay loop muted playsinline></video>
       <div class="video-note">AG! Motion Archive • Upload <b>video.mp4</b> to activate</div>
     </div>
 
-    <div class="section-title">AG! Cinematic Audio Art</div>
-    <div class="audio-box">
+    <div class="section-title reveal">AG! Cinematic Audio Art</div>
+    <div class="audio-box reveal">
       <!-- СИНГЛ 1 (обложка cover1.webp, трек track1.mp3) -->
-      <div class="vinyl-card">
-        <img src="cover1.webp" alt="Cover 1" class="vinyl-cover" onerror="this.src='logo.webp'">
+      <div class="vinyl-card" id="card1">
+        <div class="vinyl-disc-wrap">
+          <img src="cover1.webp" alt="Cover 1" class="vinyl-cover" onerror="this.src='logo.webp'" />
+        </div>
         <div class="vinyl-body">
           <div class="vinyl-top">
             <div class="track-title-wrap">
@@ -199,15 +291,17 @@
             </div>
             <button class="play-btn" id="btn1" onclick="toggleTrack(1)">▶</button>
           </div>
-          <input type="range" class="seek-bar" id="seek1" value="0" min="0" max="100" oninput="seekTrack(1, this.value)">
+          <input type="range" class="seek-bar" id="seek1" value="0" min="0" max="100" oninput="seekTrack(1, this.value)" />
           <div class="time-row"><span id="cur1">00:00</span><span id="dur1">--:--</span></div>
           <audio id="audio1" src="track1.mp3" preload="metadata" ontimeupdate="updateProgress(1)" onloadedmetadata="setDuration(1)" onended="resetTrack(1)"></audio>
         </div>
       </div>
 
       <!-- СИНГЛ 2 (обложка cover2.webp, трек track2.mp3) -->
-      <div class="vinyl-card">
-        <img src="cover2.webp" alt="Cover 2" class="vinyl-cover" onerror="this.src='logo.webp'">
+      <div class="vinyl-card" id="card2">
+        <div class="vinyl-disc-wrap">
+          <img src="cover2.webp" alt="Cover 2" class="vinyl-cover" onerror="this.src='logo.webp'" />
+        </div>
         <div class="vinyl-body">
           <div class="vinyl-top">
             <div class="track-title-wrap">
@@ -216,19 +310,19 @@
             </div>
             <button class="play-btn" id="btn2" onclick="toggleTrack(2)">▶</button>
           </div>
-          <input type="range" class="seek-bar" id="seek2" value="0" min="0" max="100" oninput="seekTrack(2, this.value)">
+          <input type="range" class="seek-bar" id="seek2" value="0" min="0" max="100" oninput="seekTrack(2, this.value)" />
           <div class="time-row"><span id="cur2">00:00</span><span id="dur2">--:--</span></div>
           <audio id="audio2" src="track2.mp3" preload="metadata" ontimeupdate="updateProgress(2)" onloadedmetadata="setDuration(2)" onended="resetTrack(2)"></audio>
         </div>
       </div>
     </div>
 
-    <footer>© AG! UNIVERSE ART • GOTHIC ART HOUSE</footer>
+    <footer class="reveal">© AG! UNIVERSE ART • GOTHIC ART HOUSE</footer>
   </div>
 
   <div id="lightbox" class="lightbox" onclick="closeLightbox()">
     <button class="lightbox-close" onclick="closeLightbox()">×</button>
-    <img id="lightboxImg" src="" alt="AG! Fullscreen Art">
+    <img id="lightboxImg" alt="AG! Fullscreen Art" />
   </div>
 
   <script>
@@ -257,31 +351,87 @@
     }
     function seekTrack(n, val) {
       const a = document.getElementById('audio' + n);
-      if (a.duration) { a.currentTime = (val / 100) * a.duration; }
+      if (a.duration) a.currentTime = (val / 100) * a.duration;
     }
     function resetTrack(n) {
       document.getElementById('btn' + n).textContent = '▶';
+      document.getElementById('card' + n).classList.remove('is-playing');
       document.getElementById('seek' + n).value = 0;
       document.getElementById('cur' + n).textContent = '00:00';
     }
     function toggleTrack(n) {
       const current = document.getElementById('audio' + n);
       const btn = document.getElementById('btn' + n);
-      [1, 2].forEach(i => {
+      const card = document.getElementById('card' + n);
+      const tracks = new Array(1, 2);
+      tracks.forEach(i => {
         if (i !== n) {
           document.getElementById('audio' + i).pause();
           document.getElementById('btn' + i).textContent = '▶';
+          document.getElementById('card' + i).classList.remove('is-playing');
         }
       });
       if (current.paused) {
-        current.play().then(() => { btn.textContent = '❚❚'; }).catch(() => {
-          alert('Залей файл track' + n + '.mp3 в папку на GitHub, старик!');
+        current.play().then(() => {
+          btn.textContent = '❚❚';
+          card.classList.add('is-playing');
+        }).catch(() => {
+          alert('Залий файл track' + n + '.mp3 в папку на GitHub, старик!');
         });
       } else {
         current.pause();
         btn.textContent = '▶';
+        card.classList.remove('is-playing');
       }
     }
+
+    /* ПЛАВНОЕ ПРОЯВЛЕНИЕ ПРИ СКРОЛЛЕ */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ЗОЛОТЫЕ ПЫЛИНКИ / ИСКРЫ НА ФОНЕ */
+    (function() {
+      const canvas = document.getElementById('goldEmbers');
+      const ctx = canvas.getContext('2d');
+      let w, h;
+      const embers = new Array();
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+      for (let i = 0; i < 24; i++) {
+        embers.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.6 + 0.5,
+          vy: -(Math.random() * 0.35 + 0.12),
+          vx: (Math.random() - 0.5) * 0.2,
+          a: Math.random() * 0.5 + 0.15
+        });
+      }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let p of embers) {
+          p.y += p.vy;
+          p.x += p.vx;
+          if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+          if (p.x < -10) p.x = w + 10;
+          if (p.x > w + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(214, 182, 133, ' + p.a + ')';
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    })();
   </script>
 </body>
 </html>
