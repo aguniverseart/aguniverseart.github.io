@@ -653,6 +653,16 @@
     }
   });
 })();
+(function() {
+  var discs = document.querySelectorAll('.vinyl-disc-wrap');
+  discs.forEach(function(disc, index) {
+    disc.style.cursor = 'pointer';
+    disc.title = 'Нажми для Play / Pause';
+    disc.addEventListener('click', function() {
+      toggleTrack(index + 1);
+    });
+  });
+})();
 
   </script>
 </body>
