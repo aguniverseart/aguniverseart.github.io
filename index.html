@@ -471,6 +471,18 @@
     seal.style.transform = '';
     seal.style.animation = '';
   });
+      wrap.addEventListener('touchmove', function(e) {
+    var t = e.touches[0], r = seal.getBoundingClientRect();
+    var x = Math.max(-18, Math.min(18, ((t.clientX - r.left) / r.width - 0.5) * 28));
+    var y = Math.max(-18, Math.min(18, ((t.clientY - r.top) / r.height - 0.5) * -28));
+    seal.style.animation = 'none';
+    seal.style.transform = 'rotateX(' + y + 'deg) rotateY(' + x + 'deg) scale(1.06)';
+  }, { passive: true });
+  wrap.addEventListener('touchend', function() {
+    seal.style.transform = '';
+    seal.style.animation = '';
+  });
+
   wrap.addEventListener('click', function() {
     taps++;
     clearTimeout(timer);
