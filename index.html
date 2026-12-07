@@ -236,6 +236,12 @@
   .btn-ag { font-size: 15.5px; padding: 18px 24px; }
   .section-title { font-size: 18px; }
 }
+.seal-wrapper { flex-direction: column; align-items: center; gap: 10px; perspective: 600px; }
+.seal-img, .seal-fallback { cursor: pointer; transition: transform 0.15s ease-out, box-shadow 0.3s ease; will-change: transform; }
+.seal-img:active, .seal-fallback:active { transform: scale(0.95) !important; }
+.seal-hint { font-family: var(--font-title); font-size: 9.5px; letter-spacing: 3px; color: var(--text-muted); opacity: 0.65; }
+.secret-drop { display: none; text-align: center; font-family: var(--font-manifesto); font-style: italic; font-size: 16.5px; color: var(--accent-gold); background: rgba(18, 18, 18, 0.92); border: 1px dashed var(--accent-gold); border-radius: 10px; padding: 12px 18px; margin-bottom: 20px; animation: fadeInSecret 0.45s ease; }
+@keyframes fadeInSecret { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
 
   </style>
 </head>
@@ -441,6 +447,41 @@
       }
       draw();
     })();
+  (function() {
+  var wrap = document.querySelector('.seal-wrapper');
+  var seal = document.querySelector('.seal-img') || document.getElementById('sealFallback');
+  if (!wrap || !seal) return;
+  var hint = document.createElement('div');
+  hint.className = 'seal-hint';
+  hint.textContent = 'TAP SEAL ×3';
+  wrap.appendChild(hint);
+  var secret = document.createElement('div');
+  secret.className = 'secret-drop';
+  secret.innerHTML = '«Тьма не прячет — она проявляет суть. Добро пожаловать во внутренний круг AG!»';
+  wrap.insertAdjacentElement('afterend', secret);
+  var taps = 0, timer;
+  wrap.addEventListener('mousemove', function(e) {
+    var r = seal.getBoundingClientRect();
+    var x = ((e.clientX - r.left) / r.width - 0.5) * 22;
+    var y = ((e.clientY - r.top) / r.height - 0.5) * -22;
+    seal.style.animation = 'none';
+    seal.style.transform = 'rotateX(' + y + 'deg) rotateY(' + x + 'deg) scale(1.04)';
+  });
+  wrap.addEventListener('mouseleave', function() {
+    seal.style.transform = '';
+    seal.style.animation = '';
+  });
+  wrap.addEventListener('click', function() {
+    taps++;
+    clearTimeout(timer);
+    timer = setTimeout(function() { taps = 0; }, 1200);
+    if (taps >= 3) {
+      taps = 0;
+      secret.style.display = (secret.style.display === 'block') ? 'none' : 'block';
+    }
+  });
+})();
+
   </script>
 </body>
 </html>
