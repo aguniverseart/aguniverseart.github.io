@@ -563,11 +563,27 @@
       tick(680, 220, 0.05, 0.65);
     }
   });
-    var sx = 0;
+  function swish() {
+    try {
+      if (!ctx) ctx = new AC();
+      if (ctx.state === 'suspended') ctx.resume();
+      var len = Math.floor(ctx.sampleRate * 0.14), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((i / len) * Math.PI);
+      var s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+      s.buffer = buf; f.type = 'bandpass'; f.frequency.value = 1400; f.Q.value = 1.2;
+      g.gain.setValueAtTime(0.45, ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.14);
+      s.connect(f); f.connect(g); g.connect(ctx.destination); s.start();
+    } catch (e) {}
+  }
+  var sx = 0;
   document.addEventListener('touchstart', function(e) { if (e.target.closest('#lightbox')) sx = e.touches[0].clientX; }, { passive: true });
   document.addEventListener('touchend', function(e) {
-    if (e.target.closest('#lightbox') && Math.abs(e.changedTouches[0].clientX - sx) > 45) tick(520, 260, 0.04, 0.55);
+    if (e.target.closest('#lightbox') && Math.abs(e.changedTouches[0].clientX - sx) > 45) swish();
   }, { passive: true });
+
+
+  
 
 })();
 
