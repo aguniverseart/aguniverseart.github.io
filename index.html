@@ -657,12 +657,22 @@
   var discs = document.querySelectorAll('.vinyl-disc-wrap');
   discs.forEach(function(disc, index) {
     disc.style.cursor = 'pointer';
-    disc.title = 'Нажми для Play / Pause';
+    var playIcon = document.createElement('div');
+    playIcon.className = 'cover-center-play';
+    playIcon.innerHTML = '▶';
+    playIcon.style.cssText = 'position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:42px; height:42px; border-radius:50%; background:rgba(8,8,8,0.68); border:1.5px solid rgba(214,182,133,0.85); color:#ebd0a3; display:flex; align-items:center; justify-content:center; font-size:15px; padding-left:3px; pointer-events:none; transition:opacity 0.25s ease, transform 0.25s ease; box-shadow:0 0 15px rgba(0,0,0,0.7);';
+    disc.appendChild(playIcon);
+
     disc.addEventListener('click', function() {
       toggleTrack(index + 1);
     });
   });
+
+  var style = document.createElement('style');
+  style.textContent = '.vinyl-card.is-playing .cover-center-play { opacity: 0; transform: translate(-50%,-50%) scale(0.7); }';
+  document.head.appendChild(style);
 })();
+
 
   </script>
 </body>
