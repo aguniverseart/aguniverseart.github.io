@@ -588,6 +588,71 @@
   
 
 })();
+(function() {
+  // Рисуем готическую золотую печать-заглушку (SVG) прямо в коде
+  var gothicSealSVG = '<svg width="54" height="54" viewBox="0 0 100 100" fill="none" xmlns="http://w3.org" style="margin-bottom:10px; opacity:0.85; filter:drop-shadow(0 0 8px rgba(214,182,133,0.35));">' +
+    '<circle cx="50" cy="50" r="44" stroke="#d6b685" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+    '<circle cx="50" cy="50" r="36" stroke="#d6b685" stroke-width="0.8"/>' +
+    '<polygon points="50,14 82,70 18,70" stroke="#d6b685" stroke-width="1.2" fill="none"/>' +
+    '<path d="M32 52 Q50 36 68 52 Q50 68 32 52 Z" stroke="#ebd0a3" stroke-width="1.4" fill="rgba(214,182,133,0.08)"/>' +
+    '<circle cx="50" cy="52" r="5" fill="#d6b685"/>' +
+  '</svg>';
+
+  // 1. Загадочные печати для пустых слотов галереи
+  var slots = document.querySelectorAll('.gallery-grid .art-slot');
+  slots.forEach(function(slot) {
+    var img = slot.querySelector('img');
+    if (img) {
+      img.onerror = function() {
+        slot.onclick = null;
+        slot.style.cursor = 'default';
+        slot.style.background = 'radial-gradient(circle at center, #18140e 0%, #090909 100%)';
+        slot.innerHTML = '<div style="display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:16px;">' +
+          gothicSealSVG +
+          '<div style="font-family:var(--font-title); color:#d6b685; font-size:11px; letter-spacing:2.5px; margin-bottom:6px;">SEALED ARCHIVE</div>' +
+          '<div style="font-family:var(--font-manifesto); font-style:italic; color:#9e9689; font-size:13.5px;">Архив запечатан.<br>Проявляется в темноте...</div>' +
+        '</div>';
+      };
+    }
+  });
+
+  // 2. Загадочная заглушка для видео, если video.mp4 ещё не залит
+  var videoBox = document.querySelector('.video-box');
+  if (videoBox) {
+    var vid = videoBox.querySelector('video');
+    if (vid) {
+      vid.onerror = function() {
+        videoBox.style.background = 'radial-gradient(circle at center, #18140e 0%, #0a0a0a 100%)';
+        videoBox.style.padding = '36px 20px';
+        videoBox.innerHTML = '<div style="display:flex; flex-direction:column; align-items:center; text-align:center;">' +
+          gothicSealSVG +
+          '<div style="font-family:var(--font-title); color:#d6b685; font-size:13px; letter-spacing:3px; margin-bottom:6px;">35MM REEL IN DARKROOM</div>' +
+          '<div style="font-family:var(--font-manifesto); font-style:italic; color:#9e9689; font-size:15px;">Плёнка в проявителе. Скоро кадры оживут...</div>' +
+        '</div>';
+      };
+    }
+  }
+
+  // 3. Загадочная заглушка для аудио-треков, которых ещё нет
+  var cards = document.querySelectorAll('.audio-box .vinyl-card');
+  cards.forEach(function(card) {
+    var audio = card.querySelector('audio');
+    if (audio) {
+      audio.onerror = function() {
+        card.style.background = 'radial-gradient(circle at left, #18140e 0%, #101010 100%)';
+        card.style.justifyContent = 'center';
+        card.style.padding = '20px';
+        card.innerHTML = '<div style="display:flex; align-items:center; gap:14px;">' +
+          '<div style="transform:scale(0.75); margin:-10px;">' + gothicSealSVG + '</div>' +
+          '<div>' +
+            '<div style="font-family:var(--font-title); color:#d6b685; font-size:12px; letter-spacing:2px;">MASTER TAPE LOCKED</div>' +
+            '<div style="font-family:var(--font-manifesto); font-style:italic; color:#9e9689; font-size:14px;">Звуковая дорожка запечатана до релиза...</div>' +
+          '</div>' +
+        '</div>';
+      };
+    }
+  });
+})();
 
   </script>
 </body>
