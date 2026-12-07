@@ -563,6 +563,12 @@
       tick(680, 220, 0.05, 0.65);
     }
   });
+    var sx = 0;
+  document.addEventListener('touchstart', function(e) { if (e.target.closest('#lightbox')) sx = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', function(e) {
+    if (e.target.closest('#lightbox') && Math.abs(e.changedTouches[0].clientX - sx) > 45) tick(520, 260, 0.04, 0.55);
+  }, { passive: true });
+
 })();
 
   </script>
