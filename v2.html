@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AG! 3D</title>
+<link rel="stylesheet" href="https://googleapis.com">
+<style>
+:root{--g:#d6b685;--bg:#070709;--t:#ede6d8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--t);font-family:'Inter',sans-serif;overflow-x:hidden}
+#stage{position:fixed;inset:0;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:.08;background:repeating-radial-gradient(#d6b685 0 1px,transparent 0 4px)}
+.wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:36px 18px 64px}
+.seal{width:136px;height:136px;border-radius:50%;border:1px solid var(--g);display:block;margin:0 auto 14px;box-shadow:0 0 32px rgba(214,182,133,.25);cursor:pointer;transition:transform .2s}
+.seal:active{transform:scale(.94)}
+h1{font-family:'Cinzel',serif;color:var(--g);text-align:center;font-size:23px;letter-spacing:3px;margin-bottom:20px}
+.glass{background:rgba(15,15,19,.68);border:1px solid rgba(214,182,133,.26);border-radius:14px;padding:20px;margin-bottom:18px;backdrop-filter:blur(12px)}
+.m-en{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:20px;margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid rgba(214,182,133,.2)}
+.m-ru{font-size:14px;color:#a59d90}
+.btn{display:block;text-align:center;padding:15px;margin-bottom:12px;background:var(--g);color:#090909;font-weight:700;font-size:13px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border-radius:11px;transition:.2s}
+.btn:hover{background:#ebd0a3;transform:translateY(-2px)}
+.sec{font-family:'Cinzel',serif;color:var(--g);font-size:15px;letter-spacing:2.5px;margin:28px 0 14px;text-transform:uppercase}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.slot{aspect-ratio:9/16;border-radius:12px;overflow:hidden;border:1px solid rgba(214,182,133,.25);background:#101014;cursor:pointer}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.v-card{display:flex;align-items:center;gap:14px;padding:14px}
+.disc{width:88px;height:88px;border-radius:12px;object-fit:cover;border:1px solid var(--g);transition:border-radius .4s}
+.playing .disc{border-radius:50%;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pbtn{width:40px;height:40px;border-radius:50%;border:none;background:var(--g);color:#090909;font-weight:700;cursor:pointer;flex-shrink:0}
+.lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:99;align-items:center;justify-content:center;padding:16px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:90vh;border-radius:10px;border:1px solid var(--g)}
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+<div class="grain"></div>
+<div class="wrap">
+<img src="logo.webp" class="seal" id="seal" alt="AG">
+<h1>WELCOME TO THE AG! UNIVERSE</h1>
+<div class="glass">
+<p class="m-en">Underground art house. Analog tracks, cyber-gothic concepts, and grim folklore.</p>
+<p class="m-ru">Для своих: ТГ и Инста живые. Залетай на базу, бро — эстетика тёмных миров.</p>
+</div>
+<a class="btn" href="https://t.me" target="_blank">TG CHANNEL</a>
+<a class="btn" href="https://github.io" target="_blank">FOREST SANCTUARY</a>
+<a class="btn" href="https://instagram.com" target="_blank">INSTAGRAM</a>
+<a class="btn" href="https://pinterest.com" target="_blank">PINTEREST</a>
+<a class="btn" href="https://oneeyeland.com" target="_blank">ONEEYELAND</a>
+<div class="sec">Visual Archive</div>
+<div class="grid" id="gal"></div>
+<div class="sec">Kino-Real</div>
+<div class="glass" style="padding:0;overflow:hidden">
+<video src="video.mp4" autoplay loop muted playsinline style="width:100%;display:block"></video>
+</div>
+<div class="sec">Audio Art</div>
+<div class="glass v-card" id="c1">
+<img src="cover1.webp" class="disc" onerror="this.src='logo.webp'">
+<div style="flex:1"><b>01. AG! — Enigmatic</b></div>
+<button class="pbtn" id="b1" onclick="playT(1)">▶</button>
+<audio id="a1" src="track1.mp3"></audio>
+</div>
+<div class="glass v-card" id="c2">
+<img src="cover2.webp" class="disc" onerror="this.src='logo.webp'">
+<div style="flex:1"><b>02. AG! — Balkan Punk</b></div>
+<button class="pbtn" id="b2" onclick="playT(2)">▶</button>
+<audio id="a2" src="track2.mp3"></audio>
+</div>
+<div style="text-align:center;color:#9e9689;font-size:12px;margin-top:32px">© AG! UNIVERSE ART</div>
+</div>
+<div class="lb" id="lb" onclick="this.classList.remove('on')"><img id="lbi"></div>
+<script>
+const gal=document.getElementById('gal');
+for(let i=1;i<=6;i++){
+const d=document.createElement('div');
+d.className='slot';
+d.innerHTML=`<img src="art${i}.webp" onerror="this.parentNode.style.display='none'">`;
+d.onclick=()=>{document.getElementById('lbi').src=`art${i}.webp`;document.getElementById('lb').classList.add('on');};
+gal.appendChild(d);
+}
+let ac;
+function beep(f1,f2,dur,vol){
+try{
+if(!ac)ac=new(window.AudioContext||window.webkitAudioContext)();
+if(ac.state==='suspended')ac.resume();
+const o=ac.createOscillator(),g=ac.createGain();
+o.type='triangle';
+o.frequency.setValueAtTime(f1,ac.currentTime);
+o.frequency.exponentialRampToValueAtTime(f2,ac.currentTime+dur);
+g.gain.setValueAtTime(vol,ac.currentTime);
+g.gain.exponentialRampToValueAtTime(0.0001,ac.currentTime+dur);
+o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+dur);
+}catch(e){}
+}
+document.getElementById('seal').onclick=()=>beep(420,140,0.12,0.9);
+function playT(n){
+beep(680,220,0.05,0.65);
+const o=n===1?2:1,cur=document.getElementById('a'+n),oth=document.getElementById('a'+o);
+oth.pause();document.getElementById('b'+o).textContent='▶';document.getElementById('c'+o).classList.remove('playing');
+if(cur.paused){cur.play();document.getElementById('b'+n).textContent='❚❚';document.getElementById('c'+n).classList.add('playing');}
+else{cur.pause();document.getElementById('b'+n).textContent='▶';document.getElementById('c'+n).classList.remove('playing');}
+}
+</script>
+<script type="module">
+const THREE = await import('https://unpkg.com' + '/three@0.170.0/build/three.module.js');
+
+const c=document.getElementById('stage');
+const sc=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,0.1,100);
+cam.position.z=6;
+const r=new THREE.WebGLRenderer({canvas:c,alpha:true,antialias:true});
+r.setSize(innerWidth,innerHeight);
+r.setPixelRatio(Math.min(devicePixelRatio,2));
+const astro=new THREE.Group();
+sc.add(astro);
+const mGold=new THREE.MeshStandardMaterial({color:0xd6b685,metalness:0.9,roughness:0.2});
+const mDark=new THREE.MeshStandardMaterial({color:0x15151a,metalness:0.85,roughness:0.25});
+[1.6,1.25,0.9].forEach((rad,i)=>{
+const ring=new THREE.Mesh(new THREE.TorusGeometry(rad,0.022-i*0.004,16,120),i%2?mDark:mGold);
+ring.rotation.set(i*0.7,i*0.5,0);
+astro.add(ring);
+});
+const core=new THREE.Mesh(new THREE.OctahedronGeometry(0.32,0),mGold);
+astro.add(core);
+const pPos=new Float32Array(900);
+for(let i=0;i<900;i++)pPos[i]=(Math.random()-0.5)*14;
+const pGeo=new THREE.BufferGeometry();
+pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+const pts=new THREE.Points(pGeo,new THREE.PointsMaterial({size:0.03,color:0xebd0a3,transparent:true,opacity:0.7}));
+sc.add(pts);
+const l1=new THREE.PointLight(0xffdf9e,25,20);l1.position.set(3,4,4);sc.add(l1);
+const l2=new THREE.PointLight(0xd6b685,15,20);l2.position.set(-4,-3,2);sc.add(l2);
+let mx=0,my=0;
+addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth)*2-1;my=-(e.clientY/innerHeight)*2+1;});
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();r.setSize(innerWidth,innerHeight);});
+const clk=new THREE.Clock();
+(function anim(){
+requestAnimationFrame(anim);
+const t=clk.getElapsedTime(),sy=scrollY*0.002;
+astro.children[0].rotation.x=t*0.3+sy;
+astro.children[1].rotation.y=t*0.45-sy;
+astro.children[2].rotation.z=t*0.6;
+core.rotation.y=-t*0.8;
+astro.rotation.y+=(mx*0.4-astro.rotation.y)*0.05;
+astro.rotation.x+=(-my*0.3-astro.rotation.x)*0.05;
+pts.rotation.y=t*0.04;
+r.render(sc,cam);
+})();
+</script>
+</body>
+</html>
