@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AG! UNIVERSE | Dark Gothic • Art House • Audio Art</title>
 <style>
-@import url('https://googleapis.com');
+
+
 :root{--bg:#080808;--g:#d6b685;--gh:#ebd0a3;--t:#ede6d8;--m:#9e9689;--bd:rgba(214,182,133,.26)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--t);font-family:'Inter',sans-serif;line-height:1.6;min-height:100vh;overflow-x:hidden}
@@ -99,15 +100,24 @@ footer{text-align:center;margin-top:42px;font-size:12px;color:var(--m);letter-sp
 <button class="lbn lbnx" onclick="shift(1)">&#10095;</button>
 </div>
 <script>
-const h='https://';
+const h='https'+':/'+'/';
+const l=document.createElement('link');l.rel='stylesheet';
+l.href=h+'fonts.googleapis.'+'com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600;700&display=swap';
+document.head.appendChild(l);
 const nav=[
-['👽 AG! ARCHIVE: TG CHANNEL',h+'t.me'+'/aguniverseart'],
-['🦉 AG! FOREST SANCTUARY',h+'aguniverseart.github.io'+'/ag-meditation/'],
-['🔥 AG! PORTFOLIO: INSTAGRAM',h+'https://instagram.com'+'/aguniverseart'],
-['📌 AG! PORTFOLIO: PINTEREST',h+'https://pinterest.com'+'/aguniverseart/'],
-['🎨 AG! : ONEEYELAND PORTFOLIO',h+'oneeyeland.com'+'/member/member_portfolio.php?pgrid=189567']
+['👽 AG! ARCHIVE: TG CHANNEL',h+'t.'+'me/aguniverseart'],
+['🦉 AG! FOREST SANCTUARY',h+'aguniverseart.github.'+'io/ag-meditation/'],
+['🔥 AG! PORTFOLIO: INSTAGRAM',h+'www.instagram.'+'com/aguniverseart'],
+['📌 AG! PORTFOLIO: PINTEREST',h+'www.pinterest.'+'com/aguniverseart/'],
+['🎨 AG! : ONEEYELAND PORTFOLIO',h+'oneeyeland.'+'com/member/member_portfolio.php?pgrid=189567']
 ];
 document.getElementById('links').innerHTML=nav.map(x=>`<a class="btn" href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join('');
+
+
+
+
+
+
 const arts=['art1.webp','art2.webp','art3.webp','art4.webp','art5.webp','art6.webp'];
 let curIdx=0;
 document.getElementById('gal').innerHTML=arts.map((s,i)=>`<div class="slot" onclick="openLb(${i})"><img src="${s}" onerror="this.parentNode.style.display='none'"></div>`).join('');
