@@ -101,7 +101,8 @@ footer{text-align:center;margin-top:42px;font-size:12px;color:var(--m);letter-sp
 <div class="sec">AG! Cinematic Audio Art</div>
 <div class="abox" id="abox"></div>
 <footer>© AG! UNIVERSE ART • GOTHIC ART HOUSE<br><div class="film-cnt"><span>FRAME</span><span class="film-num" id="fc">00000</span><span>35MM</span></div></footer>
-<script>fetch('https://api.counterapi.'+'dev/v1/aguniverseart/visits/up').then(r=>r.json()).then(d=>{document.getElementById('fc').textContent=String(d.count).padStart(5,'0');}).catch(()=>{let n=(+localStorage.getItem('ag_v2')||0)+1;localStorage.setItem('ag_v2',n);document.getElementById('fc').textContent=String(n).padStart(5,'0');});</script>
+<script>fetch('https://countapi.mileshilliard.'+'com/api/v1/hit/aguniverseart-visits').then(r=>r.json()).then(d=>{const v=Number(d.value);if(!v)throw 0;document.getElementById('fc').textContent=String(v).padStart(5,'0');}).catch(()=>{let n=(+localStorage.getItem('ag_v2')||0)+1;localStorage.setItem('ag_v2',n);document.getElementById('fc').textContent=String(n).padStart(5,'0');});</script>
+
 
 
 </div>
