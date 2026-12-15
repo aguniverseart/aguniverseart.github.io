@@ -68,7 +68,9 @@ h1{font-family:'Cinzel',serif;color:var(--g);text-align:center;font-size:24px;le
 .lbn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(15,15,15,.75);border:1px solid var(--bd);color:var(--g);font-size:24px;width:42px;height:42px;border-radius:50%;cursor:pointer}
 .lbp{left:12px}.lbnx{right:12px}
 footer{text-align:center;margin-top:42px;font-size:12px;color:var(--m);letter-spacing:1.5px}
-</style>
+.stub{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:190px;padding:24px;text-align:center;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2.5px;color:var(--m);border:1px dashed var(--bd);border-radius:12px}
+
+  </style>
 </head>
 <body>
 <canvas id="stage"></canvas><div class="fp"></div><div class="grain"></div><div class="vig"></div>
@@ -92,7 +94,8 @@ footer{text-align:center;margin-top:42px;font-size:12px;color:var(--m);letter-sp
 <div class="sec">Selected Visual Archive</div>
 <div class="grid" id="gal"></div>
 <div class="sec">Cinema Motion / Kino-Real</div>
-<div class="vbox"><video src="video.mp4" autoplay loop muted playsinline></video></div>
+<div class="vbox" id="vb"><video src="video.mp4" autoplay loop muted playsinline onerror="document.getElementById('vb').innerHTML='<div class=stub>🎬 KINO-REAL REEL<br><span style=font-size:9px;opacity:.7>VIDEO ARCHIVE STANDBY</span></div>'"></video></div>
+
 <div class="sec">AG! Cinematic Audio Art</div>
 <div class="abox" id="abox"></div>
 <footer>© AG! UNIVERSE ART • GOTHIC ART HOUSE</footer>
@@ -124,7 +127,8 @@ document.getElementById('links').innerHTML=nav.map(x=>`<a class="btn" href="${x[
 
 const arts=['art1.webp','art2.webp','art3.webp','art4.webp','art5.webp','art6.webp'];
 let curIdx=0;
-document.getElementById('gal').innerHTML=arts.map((s,i)=>`<div class="slot" onclick="openLb(${i})"><img src="${s}" onerror="this.parentNode.style.display='none'"></div>`).join('');
+document.getElementById('gal').innerHTML=arts.map((s,i)=>`<div class="slot" id="sl${i}" onclick="openLb(${i})"><img src="${s}" onerror="document.getElementById('sl${i}').outerHTML='<div class=stub>◈<br>ARCHIVE 0${i+1}</div>'"></div>`).join('');
+
 const trk=[['01. AG! — Enigmatic','cover1.webp','track1.mp3'],['02. AG! — Balkan Punk','cover2.webp','track2.mp3']];
 document.getElementById('abox').innerHTML=trk.map((t,i)=>`<div class="vcard" id="c${i+1}"><div class="dwrap" onclick="tog(${i+1})"><img src="${t[1]}" class="dcov" onerror="this.src='logo.webp'"><div class="cplay">▶</div></div><div class="vbody"><div class="vtop"><div><div class="tname">${t[0]}</div><div class="tsub">AG! Sound • Original Single</div></div><button class="pbtn" id="b${i+1}" onclick="tog(${i+1})">▶</button></div><input type="range" class="seek" id="s${i+1}" value="0" min="0" max="100" oninput="sk(${i+1},this.value)"><div class="trow"><span id="u${i+1}">00:00</span><span id="d${i+1}">--:--</span></div><audio id="a${i+1}" src="${t[2]}" preload="metadata" ontimeupdate="up(${i+1})" onloadedmetadata="sd(${i+1})" onended="rs(${i+1})"></audio></div></div>`).join('');
 let ac;
