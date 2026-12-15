@@ -69,6 +69,8 @@ h1{font-family:'Cinzel',serif;color:var(--g);text-align:center;font-size:24px;le
 .lbp{left:12px}.lbnx{right:12px}
 footer{text-align:center;margin-top:42px;font-size:12px;color:var(--m);letter-spacing:1.5px}
 .stub{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;min-height:190px;padding:24px;text-align:center;font-family:'Cinzel',serif;font-size:11px;letter-spacing:2.5px;color:var(--m);border:1px dashed var(--bd);border-radius:12px}
+.film-cnt{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:7px 14px;border:1px solid var(--bd);border-radius:8px;background:rgba(16,16,20,.8);font-family:'Cinzel',serif;font-size:11px;letter-spacing:2.5px;color:var(--g);box-shadow:0 0 18px rgba(214,182,133,.12)}
+.film-num{background:#0b0b0d;border:1px solid var(--g);padding:2px 8px;border-radius:4px;font-family:monospace;font-size:13px;letter-spacing:3px;color:var(--gh)}
 
   </style>
 </head>
@@ -98,7 +100,9 @@ footer{text-align:center;margin-top:42px;font-size:12px;color:var(--m);letter-sp
 
 <div class="sec">AG! Cinematic Audio Art</div>
 <div class="abox" id="abox"></div>
-<footer>© AG! UNIVERSE ART • GOTHIC ART HOUSE</footer>
+<footer>© AG! UNIVERSE ART • GOTHIC ART HOUSE<br><div class="film-cnt"><span>FRAME</span><span class="film-num" id="fc">00000</span><span>35MM</span></div></footer>
+<script>let n=(+localStorage.getItem('ag_v')||148)+1;localStorage.setItem('ag_v',n);document.getElementById('fc').textContent=String(n).padStart(5,'0');</script>
+
 </div>
 <div class="lb" id="lb" onclick="if(event.target===this)this.classList.remove('on')">
 <button class="lbc" onclick="document.getElementById('lb').classList.remove('on')">×</button>
