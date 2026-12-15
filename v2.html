@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>AG! UNIVERSE | Dark Gothic • Art House • Audio Art</title>
-<style>
+<style>.fp{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.055;background:repeating-radial-gradient(circle at 30% 40%,#d6b685 0 1px,transparent 1px 7px),repeating-radial-gradient(circle at 70% 65%,#d6b685 0 1px,transparent 1px 9px)}</style>
+<script>document.write('<link rel="stylesheet" href="https://fonts.googleapis'+'.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600;700&display=swap">');</script>
+
+  <style>
 
 
 :root{--bg:#080808;--g:#d6b685;--gh:#ebd0a3;--t:#ede6d8;--m:#9e9689;--bd:rgba(214,182,133,.26)}
@@ -68,7 +71,8 @@ footer{text-align:center;margin-top:42px;font-size:12px;color:var(--m);letter-sp
 </style>
 </head>
 <body>
-<canvas id="stage"></canvas><div class="grain"></div><div class="vig"></div>
+<canvas id="stage"></canvas><div class="fp"></div><div class="grain"></div><div class="vig"></div>
+
 <div class="wrap">
 <div class="seal-w" id="sw">
 <img src="logo.webp" class="seal" id="seal" alt="AG">
@@ -137,6 +141,13 @@ function rs(n){document.getElementById('b'+n).textContent='▶';document.getElem
 function tog(n){beep(680,220,0.05,0.65);const o=n===1?2:1,c=document.getElementById('a'+n),oth=document.getElementById('a'+o);oth.pause();document.getElementById('b'+o).textContent='▶';document.getElementById('c'+o).classList.remove('play');if(c.paused){c.play();document.getElementById('b'+n).textContent='❚❚';document.getElementById('c'+n).classList.add('play');}else{c.pause();document.getElementById('b'+n).textContent='▶';document.getElementById('c'+n).classList.remove('play');}}
 let taps=0,tm;const sw=document.getElementById('sw'),sl=document.getElementById('seal'),secD=document.getElementById('sd');
 sw.onclick=()=>{beep(420,140,0.12,0.9);taps++;clearTimeout(tm);tm=setTimeout(()=>taps=0,1200);if(taps>=3){taps=0;secD.style.display=secD.style.display==='block'?'none':'block';}};
+const tilt=(cx,cy)=>{const r=sl.getBoundingClientRect(),x=((cx-r.left)/r.width-.5)*26,y=((cy-r.top)/r.height-.5)*-26;sl.style.animation='none';sl.style.transform=`rotateX(${y}deg) rotateY(${x}deg) scale(1.05)`;};
+const untilt=()=>{sl.style.transform='';sl.style.animation='';};
+sw.addEventListener('mousemove',e=>tilt(e.clientX,e.clientY));
+sw.addEventListener('mouseleave',untilt);
+sw.addEventListener('touchmove',e=>tilt(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+sw.addEventListener('touchend',untilt);
+
 </script>
 <script type="module">
 const THREE=await import('https://unpkg.com'+'/three@0.170.0/build/three.module.js');
