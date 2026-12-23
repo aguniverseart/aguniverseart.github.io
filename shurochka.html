@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Шурочка настаивает... ULTRA | Инженерный комбайн винокура</title>
+<style>
+  :root {
+    --bg: #0f1012;
+    --card: #181a1e;
+    --card-alt: #202329;
+    --border: #2c3038;
+    --text: #eceae4;
+    --muted: #989ca6;
+    --accent: #d9822b;
+    --accent-soft: rgba(217, 130, 43, 0.14);
+    --green: #38a169;
+    --green-soft: rgba(56, 161, 105, 0.16);
+    --red: #e53e3e;
+  }
+  body.light-theme {
+    --bg: #f4f1ea;
+    --card: #ffffff;
+    --card-alt: #ebe6dc;
+    --border: #d5cfc2;
+    --text: #1c1b18;
+    --muted: #666259;
+    --accent: #b86214;
+    --accent-soft: rgba(184, 98, 20, 0.12);
+    --green: #27794d;
+    --green-soft: rgba(39, 121, 77, 0.14);
+    --red: #c53030;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.45;
+  }
+  header {
+    background: var(--card);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+  }
+  .brand h1 { margin: 0; font-size: 18px; letter-spacing: 0.4px; color: var(--accent); }
+  .brand span { font-size: 11px; color: var(--muted); display: block; }
+  .theme-btn {
+    background: var(--card-alt);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .tabs-wrap {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto;
+    background: var(--card);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  main { max-width: 680px; margin: 0 auto; padding: 14px; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+  }
+  .card h2 { margin: 0 0 12px 0; font-size: 17px; color: var(--accent); }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; font-weight: 500; }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--card-alt);
+    color: var(--text);
+    font-size: 16px;
+    font-family: inherit;
+  }
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .res-box {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .res-main { font-size: 20px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+  .res-sub { font-size: 13px; color: var(--text); margin-bottom: 4px; }
+  .tip { font-size: 12px; color: var(--muted); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
+  .copy-btn {
+    margin-top: 10px;
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-block;
+  }
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .btn-secondary {
+    padding: 9px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-alt);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .note-item {
+    background: var(--card-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+  }
+  .note-item.ready {
+    border-color: var(--green);
+    background: var(--green-soft);
+  }
+  .note-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 8px; }
+  .note-title { font-weight: 700; color: var(--accent); font-size: 14px; }
+  .note-item.ready .note-title { color: var(--green); }
+  .note-date { font-size: 11px; color: var(--muted); white-space: nowrap; }
+  .note-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+    background: var(--card);
+    color: var(--accent);
+    border: 1px solid var(--border);
+  }
+  .note-item.ready .note-badge {
+    background: var(--green);
+    color: #fff;
+    border-color: var(--green);
+  }
+  .note-body { font-size: 13px; white-space: pre-wrap; }
+  .del-btn {
+    background: transparent;
+    border: 1px solid var(--red);
+    color: var(--red);
+    border-radius: 6px;
+    padding: 3px 8px;
+    font-size: 11px;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>ШУРОЧКА НАСТАИВАЕТ...</h1>
+    <span>Инженерный комбайн винокура ULTRA (13 в 1)</span>
+  </div>
+  <button type="button" class="theme-btn" id="themeToggle">День / Ночь</button>
+</header>
+
+<nav class="tabs-wrap" id="tabsNav">
+  <button type="button" class="tab-btn active" data-tab="t1">1. Разбавление</button>
+  <button type="button" class="tab-btn" data-tab="t2">2. Коррекция АСП-3</button>
+  <button type="button" class="tab-btn" data-tab="t3">3. Дробная перегонка</button>
+  <button type="button" class="tab-btn" data-tab="t4">4. Дубовая щепа</button>
+  <button type="button" class="tab-btn" data-tab="t5">5. Брага и гидромодуль</button>
+  <button type="button" class="tab-btn" data-tab="t6">6. Сок и Brix</button>
+  <button type="button" class="tab-btn" data-tab="t7">7. Купажирование</button>
+  <button type="button" class="tab-btn" data-tab="t8">8. Колер и смягчение</button>
+  <button type="button" class="tab-btn" data-tab="t9">9. Настойки и специи</button>
+  <button type="button" class="tab-btn" data-tab="t10">10. Колонна (РК/БК)</button>
+  <button type="button" class="tab-btn" data-tab="t11">11. Плотность НП-КП</button>
+  <button type="button" class="tab-btn" data-tab="t12">12. Кислотность и pH</button>
+  <button type="button" class="tab-btn" data-tab="t13">13. Блокнот партий</button>
+</nav>
+
+<main>
+  <section class="panel active" id="t1">
+    <div class="card">
+      <h2>Разбавление дистиллята (с учётом контракции)</h2>
+      <div class="row-2">
+        <div class="field"><label>Объём спирта (мл)</label><input type="number" id="d_vol" value="1000" min="1"></div>
+        <div class="field"><label>Начальная крепость (%)</label><input type="number" id="d_str1" value="78" min="1" max="99" step="0.1"></div>
+      </div>
+      <div class="field"><label>Желаемая крепость (%)</label><input type="number" id="d_str2" value="42" min="1" max="98" step="0.1"></div>
+      <div class="res-box" id="d_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t2">
+    <div class="card">
+      <h2>Температурная коррекция ареометра АСП-3</h2>
+      <div class="row-2">
+        <div class="field"><label>Показания АСП-3 (%)</label><input type="number" id="a_read" value="45" min="0" max="100" step="0.5"></div>
+        <div class="field"><label>Температура жидкости (°C)</label><input type="number" id="a_temp" value="26" min="0" max="60" step="0.5"></div>
+      </div>
+      <div class="res-box" id="a_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t3">
+    <div class="card">
+      <h2>Дробная перегонка (Головы / Тело / Хвосты)</h2>
+      <div class="field">
+        <label>Профиль сырья</label>
+        <select id="f_mode">
+          <option value="calvados">Кальвадос / Фрукты (головы 8%, хвосты с 55% в струе)</option>
+          <option value="whisky">Виски / Зерно (головы 7%, хвосты с 58% в струе)</option>
+          <option value="cognac">Коньяк / Виноград (головы 8%, хвосты с 55% в струе)</option>
+          <option value="sugar">Сахарная брага (головы 10%, хвосты с 45% в струе)</option>
+        </select>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>Объём сырца (л)</label><input type="number" id="f_vol" value="15" min="0.5" step="0.5"></div>
+        <div class="field"><label>Крепость сырца (%)</label><input type="number" id="f_str" value="32" min="5" max="80" step="0.5"></div>
+      </div>
+      <div class="res-box" id="f_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t4">
+    <div class="card">
+      <h2>Выдержка на дубовой щепе, кубиках и брусках</h2>
+      <div class="field">
+        <label>Стиль напитка</label>
+        <select id="o_style">
+          <option value="calvados">Кальвадос (яблочный дистиллят)</option>
+          <option value="cognac">Коньяк / Бренди</option>
+          <option value="whisky">Шотландский / Ирландский виски</option>
+          <option value="bourbon">Бурбон (кукурузный виски)</option>
+          <option value="rum">Тёмный выдержанный ром</option>
+        </select>
+      </div>
+      <div class="row-2">
+        <div class="field">
+          <label>Формат дуба</label>
+          <select id="o_form">
+            <option value="chips">Щепа (чипсы)</option>
+            <option value="cubes">Кубики (10×10 мм)</option>
+            <option value="staves">Бруски / Палочки</option>
+          </select>
+        </div>
+        <div class="field"><label>Объём напитка (л)</label><input type="number" id="o_vol" value="5" min="0.5" step="0.5"></div>
+      </div>
+      <div class="field">
+        <label>Интенсивность дуба</label>
+        <select id="o_level">
+          <option value="light">Мягкая (фоновый аромат, без танинов)</option>
+          <option value="med" selected>Средняя (классический баланс)</option>
+          <option value="high">Насыщенная (эффект долгой бочки)</option>
+        </select>
+      </div>
+      <div class="res-box" id="o_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t5">
+    <div class="card">
+      <h2>Брага, гидромодуль и дрожжи</h2>
+      <div class="row-2">
+        <div class="field"><label>Сахар / Декстроза (кг)</label><input type="number" id="m_sugar" value="6" min="0.5" step="0.5"></div>
+        <div class="field"><label>Гидромодуль (1 к X)</label><input type="number" id="m_ratio" value="4" min="2.5" max="6" step="0.5"></div>
+      </div>
+      <div class="field">
+        <label>Тип дрожжей</label>
+        <select id="m_yeast">
+          <option value="dry">Сухие хлебопекарные / спиртовые (20 г/кг)</option>
+          <option value="pressed">Прессованные (100 г/кг)</option>
+          <option value="turbo">Турбо-дрожжи (по пачке ~15 г/кг)</option>
+          <option value="wine">Винные / Сидровые для фруктов (3 г на 10 л)</option>
+        </select>
+      </div>
+      <div class="res-box" id="m_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t6">
+    <div class="card">
+      <h2>Коррекция яблочного сока (Brix)</h2>
+      <div class="field"><label>Объём чистого сока (л)</label><input type="number" id="b_vol" value="20" min="1" step="1"></div>
+      <div class="row-2">
+        <div class="field"><label>Текущий сахар сока (% Brix)</label><input type="number" id="b_cur" value="11" min="1" max="30" step="0.5"></div>
+        <div class="field"><label>Целевой сахар (% Brix)</label><input type="number" id="b_tar" value="18" min="5" max="30" step="0.5"></div>
+      </div>
+      <div class="res-box" id="b_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t7">
+    <div class="card">
+      <h2>Купажирование (смешивание двух партий)</h2>
+      <div class="row-2">
+        <div class="field"><label>Объём №1 (мл)</label><input type="number" id="c_v1" value="1000" min="1"></div>
+        <div class="field"><label>Крепость №1 (%)</label><input type="number" id="c_s1" value="65" min="0" max="99" step="0.5"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>Объём №2 (мл)</label><input type="number" id="c_v2" value="1500" min="1"></div>
+        <div class="field"><label>Крепость №2 (%)</label><input type="number" id="c_s2" value="12" min="0" max="99" step="0.5"></div>
+      </div>
+      <div class="res-box" id="c_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t8">
+    <div class="card">
+      <h2>Сахарный колер, декстроза и глицерин</h2>
+      <div class="field"><label>Объём готового напитка (л)</label><input type="number" id="s_vol" value="3" min="0.5" step="0.5"></div>
+      <div class="field">
+        <label>Задача обработки</label>
+        <select id="s_type">
+          <option value="soft">Лёгкое смягчение (декстроза + глицерин)</option>
+          <option value="cognac">Цвет и тело под выдержанный кальвадос / коньяк</option>
+          <option value="dark">Глубокий тёмный янтарь (колер + мягкость)</option>
+        </select>
+      </div>
+      <div class="res-box" id="s_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t9">
+    <div class="card">
+      <h2>Настойки, мацерация и специи</h2>
+      <div class="row-2">
+        <div class="field"><label>Объём основы 42–45% (л)</label><input type="number" id="i_vol" value="3" min="0.5" step="0.5"></div>
+        <div class="field">
+          <label>Рецепт</label>
+          <select id="i_rec">
+            <option value="apple_spice">Печёные яблоки с корицей и ванилью</option>
+            <option value="cedar">Кедровка сибирская</option>
+            <option value="walnut">Перегородки грецкого ореха</option>
+            <option value="berry">Ягодная наливка (вишня / смородина)</option>
+          </select>
+        </div>
+      </div>
+      <div class="res-box" id="i_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t10">
+    <div class="card">
+      <h2>Ректификационная и бражная колонна</h2>
+      <div class="row-2">
+        <div class="field">
+          <label>Диаметр царги</label>
+          <select id="r_diam">
+            <option value="1.5">1.5 дюйма (38 мм)</option>
+            <option value="2" selected>2 дюйма (51 мм)</option>
+            <option value="3">3 дюйма (76 мм)</option>
+            <option value="4">4 дюйма (102 мм)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Тип насадки</label>
+          <select id="r_pack">
+            <option value="spn" selected>СПН (спирально-призматическая)</option>
+            <option value="rpn">РПН (регулярная Панченкова)</option>
+            <option value="plates">Колпачковые тарелки</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Абсолютный спирт в кубе (мл АС)</label><input type="number" id="r_as" value="4500" min="500" step="100"></div>
+      <div class="res-box" id="r_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t11">
+    <div class="card">
+      <h2>Плотность и набродивший спирт (АС-3)</h2>
+      <div class="row-2">
+        <div class="field"><label>Начальная плотность НП (%)</label><input type="number" id="g_og" value="18" min="1" max="35" step="0.5"></div>
+        <div class="field"><label>Конечная плотность КП (%)</label><input type="number" id="g_fg" value="1" min="-2" max="15" step="0.5"></div>
+      </div>
+      <div class="field"><label>Объём браги в баке (л)</label><input type="number" id="g_vol" value="25" min="1" step="1"></div>
+      <div class="res-box" id="g_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t12">
+    <div class="card">
+      <h2>Кислотность сусла и защита от скисания (pH)</h2>
+      <div class="field"><label>Объём сусла / яблочного сока (л)</label><input type="number" id="p_vol" value="25" min="1" step="1"></div>
+      <div class="row-2">
+        <div class="field"><label>Текущий pH (если мерили)</label><input type="number" id="p_cur" value="4.1" min="2.5" max="6.0" step="0.1"></div>
+        <div class="field"><label>Целевой pH (норма 3.3–3.5)</label><input type="number" id="p_tar" value="3.4" min="3.0" max="4.0" step="0.1"></div>
+      </div>
+      <div class="field">
+        <label>Чем подкисляем</label>
+        <select id="p_acid">
+          <option value="citric">Лимонная кислота (универсально для браги/сока)</option>
+          <option value="malic">Яблочная / Винная кислота (идеально для сидра/кальвадоса)</option>
+        </select>
+      </div>
+      <div class="res-box" id="p_res"></div>
+    </div>
+  </section>
+
+  <section class="panel" id="t13">
+    <div class="card">
+      <h2>Журнал партий и таймер снятия пробы</h2>
+      <div class="row-2">
+        <div class="field"><label>Название партии</label><input type="text" id="n_name" placeholder="Кальвадос Антоновка #1"></div>
+        <div class="field"><label>Дата закладки</label><input type="date" id="n_date"></div>
+      </div>
+      <div class="row-2">
+        <div class="field"><label>Объём и крепость</label><input type="text" id="n_spec" placeholder="5 л / 43%"></div>
+        <div class="field">
+          <label>Таймер дегустации (дней)</label>
+          <input type="number" id="n_days" value="21" min="0" max="730" placeholder="0 = без таймера">
+        </div>
+      </div>
+      <div class="field"><label>Щепа / Ингредиенты</label><input type="text" id="n_oak" placeholder="Дуб средний 3 г/л"></div>
+      <div class="field"><label>Заметки по вкусу и срокам</label><textarea id="n_text" rows="2" placeholder="Залито на выдержку..."></textarea></div>
+      <button type="button" class="btn-primary" id="saveNoteBtn">Сохранить партию в журнал</button>
+      <div style="margin-top:10px; display:flex; gap:8px;">
+        <button type="button" class="btn-secondary" id="exportNotesBtn">Скачать журнал (.txt)</button>
+      </div>
+      <div id="notesList"></div>
+    </div>
+  </section>
+</main>
+
+<script>
+(function() {
+  function byId(id) { return document.getElementById(id); }
+  function val(id) { return parseFloat(byId(id).value) || 0; }
+
+  function renderResult(boxId, mainTxt, subHtml, tipTxt, copyPlain) {
+    var box = byId(boxId);
+    var html = '<div class="res-main">' + mainTxt + '</div>' + subHtml;
+    if (tipTxt) {
+      html += '<div class="tip">' + tipTxt + '</div>';
+    }
+    html += '<button type="button" class="copy-btn">Скопировать расчёт</button>';
+    box.innerHTML = html;
+    var btn = box.querySelector(".copy-btn");
+    btn.addEventListener("click", function() {
+      var textToCopy = "Шурочка настаивает: " + copyPlain;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(textToCopy).then(function() {
+          btn.textContent = "Скопировано!";
+          setTimeout(function() { btn.textContent = "Скопировать расчёт"; }, 1500);
+        });
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = textToCopy;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        btn.textContent = "Скопировано!";
+        setTimeout(function() { btn.textContent = "Скопировать расчёт"; }, 1500);
+      }
+    });
+  }
+
+  var themeBtn = byId("themeToggle");
+  if (localStorage.getItem("shurochka_theme") === "light") {
+    document.body.classList.add("light-theme");
+  }
+  themeBtn.addEventListener("click", function() {
+    document.body.classList.toggle("light-theme");
+    localStorage.setItem("shurochka_theme", document.body.classList.contains("light-theme") ? "light" : "dark");
+  });
+
+  var tabBtns = document.querySelectorAll(".tab-btn");
+  var panels = document.querySelectorAll(".panel");
+  for (var i = 0; i < tabBtns.length; i++) {
+    tabBtns[i].addEventListener("click", function() {
+      var target = this.getAttribute("data-tab");
+      for (var j = 0; j < tabBtns.length; j++) {
+        tabBtns[j].classList.remove("active");
+        panels[j].classList.remove("active");
+      }
+      this.classList.add("active");
+      byId(target).classList.add("active");
+    });
+  }
+
+  var densityTable = [
+    [0, 0.9982], [10, 0.9847], [20, 0.9736], [30, 0.9622], [40, 0.9480],
+    [42, 0.9447], [45, 0.9395], [50, 0.9301], [60, 0.9091], [70, 0.8856],
+    [80, 0.8593], [90, 0.8292], [96, 0.8080], [100, 0.7893]
+  ];
+  function getDensity(abv) {
+    if (abv <= 0) return 0.9982;
+    if (abv >= 100) return 0.7893;
+    for (var i = 0; i < densityTable.length - 1; i++) {
+      var x0 = densityTable[i][0], y0 = densityTable[i][1];
+      var x1 = densityTable[i+1][0], y1 = densityTable[i+1][1];
+      if (abv >= x0 && abv <= x1) {
+        return y0 + (y1 - y0) * ((abv - x0) / (x1 - x0));
+      }
+    }
+    return 0.94;
+  }
+
+  function calcDilution() {
+    var v1 = val("d_vol"), s1 = val("d_str1"), s2 = val("d_str2");
+    if (s2 <= 0 || s1 <= s2) {
+      byId("d_res").innerHTML = '<div class="res-main">Проверь крепость</div><div class="res-sub">Желаемый градус должен быть ниже исходного.</div>';
+      return;
+    }
+    var v2Ideal = v1 * (s1 / s2);
+    var d1 = getDensity(s1);
+    var d2 = getDensity(s2);
+    var dWater = 0.9982;
+    var massAlcohol = v1 * d1;
+    var pureEthanolVol = v1 * (s1 / 100);
+    var totalMass = (pureEthanolVol * 0.7893) / ((s2 * 0.7893) / (d2 * 100));
+    var waterMass = totalMass - massAlcohol;
+    var waterVol = waterMass / dWater;
+    if (waterVol < 0) waterVol = v2Ideal - v1;
+    var contraction = (v1 + waterVol) - v2Ideal;
+
+    var main = "Влить воды: " + Math.round(waterVol) + " мл";
+    var sub = '<div class="res-sub">Итоговый объём после сжатия: ~' + Math.round(v2Ideal) + ' мл (контракция: ' + Math.round(contraction) + ' мл)</div>';
+    var tip = "Для кальвадоса лей дистиллят в воду тонкой струйкой, а не наоборот — так не выпадут масла и напиток останется кристальным.";
+    renderResult("d_res", main, sub, tip, "Разбавление " + v1 + " мл (" + s1 + "% -> " + s2 + "%): влить " + Math.round(waterVol) + " мл воды, выход ~" + Math.round(v2Ideal) + " мл.");
+  }
+
+  function calcAsp() {
+    var r = val("a_read"), t = val("a_temp");
+    var real = r - (t - 20) * (0.32 + (r > 50 ? 0.06 : 0));
+    if (real < 0) real = 0;
+    if (real > 100) real = 100;
+    var main = "Реальная крепость (при 20°C): " + real.toFixed(1) + "%";
+    var sub = '<div class="res-sub">Поправка на температуру (' + t + '°C): ' + (real - r >= 0 ? "+" : "") + (real - r).toFixed(1) + '%</div>';
+    renderResult("a_res", main, sub, "", "АСП-3 показания " + r + "% при " + t + "°C -> реальная крепость " + real.toFixed(1) + "%.");
+  }
+
+  function calcFractional() {
+    var mode = byId("f_mode").value;
+    var vol = val("f_vol"), str = val("f_str");
+    var asMl = vol * 1000 * (str / 100);
+    var hPct = 0.08, tPct = 0.15, cut = "55%";
+    if (mode === "whisky") { hPct = 0.07; tPct = 0.14; cut = "58%"; }
+    if (mode === "cognac") { hPct = 0.08; tPct = 0.15; cut = "55%"; }
+    if (mode === "sugar")  { hPct = 0.10; tPct = 0.12; cut = "45%"; }
+
+    var heads = asMl * hPct;
+    var tails = asMl * tPct;
+    var bodyAs = asMl - heads - tails;
+    var body80 = bodyAs / 0.80;
+    var drink42 = bodyAs / 0.42;
+
+    var main = "Головы: " + Math.round(heads) + " мл | Тело (~80%): " + Math.round(body80) + " мл";
+    var sub = '<div class="res-sub">Абсолютный спирт (АС): ' + Math.round(asMl) + ' мл • Хвосты (рубить с ' + cut + ' в струе): ~' + Math.round(tails) + ' мл АС</div>' +
+              '<div class="res-sub">Выход питьевого напитка 42%: <b>' + (drink42 / 1000).toFixed(2) + ' л</b></div>';
+    renderResult("f_res", main, sub, "", "Перегонка сырца " + vol + " л (" + str + "%): головы " + Math.round(heads) + " мл, тело ~" + Math.round(body80) + " мл, выход 42%: " + (drink42 / 1000).toFixed(2) + " л.");
+  }
+
+  function calcOak() {
+    var style = byId("o_style").value;
+    var form = byId("o_form").value;
+    var vol = val("o_vol");
+    var level = byId("o_level").value;
+
+    var baseDose = { calvados: 2.5, cognac: 3.5, whisky: 4.0, bourbon: 5.0, rum: 4.5 }[style];
+    var formMult = { chips: 0.85, cubes: 1.15, staves: 1.3 }[form];
+    var lvlMult = { light: 0.65, med: 1.0, high: 1.45 }[level];
+    var grams = baseDose * formMult * lvlMult * vol;
+
+    var info = {
+      calvados: ["Лёгкий или средний обжиг (Light/Medium)", "45–50%", "3–6 недель (щепа) / 2–4 мес (кубики)", "Кальвадос не любит жжёный дуб — сильный обжиг убьёт аромат свежих яблок."],
+      cognac:   ["Средний обжиг (Medium)", "45–55%", "4–8 недель (щепа) / 3–6 мес (кубики)", "Перед закладкой пролей дуб кипятком на 10 мин, чтобы убрать лишний плинтус."],
+      whisky:   ["Средний + вымачивание в хересе (Medium+)", "55–62%", "6–10 недель (щепа) / 4–8 мес (кубики)", "Заливка крепким дистиллятом (58–62%) лучше вытягивает ваниль и лактоны."],
+      bourbon:  ["Сильный обжиг (Heavy / крокодил)", "60–65%", "4–8 недель (щепа) / 3–6 мес (кубики)", "Сильный обжиг карамелизует сахара древесины — даст яркую ваниль и ириску."],
+      rum:      ["Средне-сильный обжиг (Medium-Heavy)", "55–60%", "4–8 недель", "Отлично сочетается с добавлением 5–10 мл сахарного колера на литр."]
+    }[style];
+
+    var main = "Навеска дуба: " + grams.toFixed(1) + " г на " + vol + " л";
+    var sub = '<div class="res-sub">Обжиг: <b>' + info[0] + '</b> • Крепость заливки: <b>' + info[1] + '</b></div>' +
+              '<div class="res-sub">Срок выдержки: ' + info[2] + '</div>';
+    renderResult("o_res", main, sub, info[3], "Дуб (" + style + "): " + grams.toFixed(1) + " г на " + vol + " л, обжиг " + info[0] + ", крепость " + info[1] + ".");
+  }
+
+  function calcMash() {
+    var s = val("m_sugar"), r = val("m_ratio"), y = byId("m_yeast").value;
+    var water = s * r;
+    var totalVol = water + s * 0.6;
+    var tank = totalVol * 1.2;
+    var yeastTxt = "";
+    if (y === "dry") yeastTxt = Math.round(s * 20) + " г сухих дрожжей";
+    if (y === "pressed") yeastTxt = Math.round(s * 100) + " г прессованных дрожжей";
+    if (y === "turbo") yeastTxt = Math.round(s * 15) + " г турбо-дрожжей";
+    if (y === "wine") yeastTxt = Math.ceil(totalVol / 10 * 3) + " г винных/сидровых дрожжей + подкормка";
+    var out40 = (s * 0.6) / 0.40;
+
+    var main = "Вода: " + water.toFixed(1) + " л • Дрожжи: " + yeastTxt;
+    var sub = '<div class="res-sub">Общий объём браги: ~' + totalVol.toFixed(1) + ' л (бак нужен минимум на <b>' + Math.ceil(tank) + ' л</b>)</div>' +
+              '<div class="res-sub">Ожидаемый выход напитка 40%: ~' + out40.toFixed(1) + ' л</div>';
+    renderResult("m_res", main, sub, "", "Брага на " + s + " кг сырья: вода " + water.toFixed(1) + " л, " + yeastTxt + ", выход 40%: ~" + out40.toFixed(1) + " л.");
+  }
+
+  function calcBrix() {
+    var v = val("b_vol"), c = val("b_cur"), t = val("b_tar");
+    if (t <= c) {
+      renderResult("b_res", "Сахар добавлять не нужно", '<div class="res-sub">Ожидаемая крепость сидра: ~' + (c * 0.58).toFixed(1) + '%</div>', "", "Сок " + v + " л (" + c + "% Brix): добавка сахара не требуется.");
+      return;
+    }
+    var addKg = (v * (t - c) * 10) / 1000;
+    var finalAbv = t * 0.58;
+    var main = "Добавить сахара/декстрозы: " + addKg.toFixed(2) + " кг";
+    var sub = '<div class="res-sub">Крепость выбродившего яблочного сидра: ~' + finalAbv.toFixed(1) + '%</div>';
+    var tip = "Для благородного кальвадоса лучше использовать декстрозу (виноградный сахар) и не поднимать плотность выше 18–20% Brix.";
+    renderResult("b_res", main, sub, tip, "Коррекция сока " + v + " л (" + c + "% -> " + t + "% Brix): добавить " + addKg.toFixed(2) + " кг сахара/декстрозы.");
+  }
+
+  function calcBlend() {
+    var v1 = val("c_v1"), s1 = val("c_s1"), v2 = val("c_v2"), s2 = val("c_s2");
+    var tot = v1 + v2;
+    var resStr = tot > 0 ? ((v1 * s1 + v2 * s2) / tot) : 0;
+    var main = "Итоговая крепость: " + resStr.toFixed(1) + "%";
+    var sub = '<div class="res-sub">Общий объём купажа: ' + Math.round(tot) + ' мл</div>';
+    renderResult("c_res", main, sub, "", "Купаж " + v1 + " мл (" + s1 + "%) + " + v2 + " мл (" + s2 + "%): итого " + Math.round(tot) + " мл крепостью " + resStr.toFixed(1) + "%.");
+  }
+
+  function calcSoft() {
+    var v = val("s_vol"), t = byId("s_type").value;
+    var txt = "";
+    if (t === "soft") txt = "Декстроза: " + (v * 3).toFixed(1) + " г • Глицерин пищевой: " + (v * 1.5).toFixed(1) + " мл";
+    if (t === "cognac") txt = "Сахарный колер: " + (v * 3).toFixed(1) + " мл • Декстроза: " + (v * 4).toFixed(1) + " г • Глицерин: " + (v * 1.5).toFixed(1) + " мл";
+    if (t === "dark") txt = "Сахарный колер: " + (v * 7).toFixed(1) + " мл • Декстроза: " + (v * 5).toFixed(1) + " г • Глицерин: " + (v * 2).toFixed(1) + " мл";
+    renderResult("s_res", txt, "", "После внесения дай напитку отдохнуть в стекле минимум 5–7 дней для ассимиляции.", "Смягчение на " + v + " л: " + txt);
+  }
+
+  function calcInfusion() {
+    var v = val("i_vol"), r = byId("i_rec").value;
+    var map = {
+      apple_spice: ["Печёные яблоки: " + Math.round(v * 350) + " г • Корица: " + (v * 1.5).toFixed(1) + " г • Ваниль: " + (v * 0.3).toFixed(1) + " стручка", "Настаивать 10–14 дней в темноте, затем отфильтровать через ватный диск."],
+      cedar: ["Орех кедровый (в скорлупе, ошпаренный): " + Math.round(v * 50) + " г • Цедра апельсина: " + Math.round(v * 3) + " г", "Настаивать 14–21 день. Обязательно пролей орехи кипятком 2 раза от смолы!"],
+      walnut: ["Перегородки грецкого ореха: " + Math.round(v * 15) + " г • Чернослив: " + Math.round(v * 20) + " г", "Настаивать 14 дней. Не передерживай, чтобы не появилась горечь."],
+      berry: ["Ягода свежая/мороженая: " + Math.round(v * 400) + " г • Сахар/мёд по вкусу: " + Math.round(v * 80) + " г", "Настаивать 3–4 недели, затем слить с осадка и профильтровать."]
+    }[r];
+    renderResult("i_res", map[0], "", map[1], "Настойка на " + v + " л: " + map[0]);
+  }
+
+  function calcColumn() {
+    var d = byId("r_diam").value;
+    var p = byId("r_pack").value;
+    var asMl = val("r_as");
+    var power = { "1.5": 1100, "2": 1800, "3": 3200, "4": 5000 }[d];
+    var headRate = { "1.5": 60, "2": 100, "3": 180, "4": 250 }[d];
+    var bodyRate = { "1.5": 850, "2": 1400, "3": 2600, "4": 4200 }[d];
+    if (p === "plates") { bodyRate = Math.round(bodyRate * 1.25); }
+    var headsMl = asMl * 0.08;
+    var bodyMl = asMl * 0.80;
+    var totalHours = (headsMl / headRate) + (bodyMl / bodyRate) + 0.5;
+
+    var main = "Мощность: ~" + power + " Вт | Тело: " + bodyRate + " мл/ч";
+    var sub = '<div class="res-sub">Отбор голов: <b>' + headRate + ' мл/ч</b> (~' + Math.round(headRate / 180) + ' капель/сек)</div>' +
+              '<div class="res-sub">Ориентировочное время погона: ~' + totalHours.toFixed(1) + ' ч</div>';
+    renderResult("r_res", main, sub, "", "Колонна " + d + " дюйма: мощность ~" + power + " Вт, головы " + headRate + " мл/ч, тело " + bodyRate + " мл/ч, время ~" + totalHours.toFixed(1) + " ч.");
+  }
+
+  function calcGravity() {
+    var og = val("g_og"), fg = val("g_fg"), v = val("g_vol");
+    var abv = (og - fg) * 0.54;
+    if (abv < 0) abv = 0;
+    var asLit = v * (abv / 100);
+    var main = "Набродило спирта: " + abv.toFixed(1) + "%";
+    var sub = '<div class="res-sub">Абсолютного спирта в баке: <b>' + asLit.toFixed(2) + ' л</b> (выход 40% напитка: ~' + (asLit / 0.40).toFixed(1) + ' л)</div>';
+    renderResult("g_res", main, sub, "", "Брага " + v + " л (НП " + og + "% -> КП " + fg + "%): крепость " + abv.toFixed(1) + "%, АС " + asLit.toFixed(2) + " л.");
+  }
+
+  function calcPh() {
+    var v = val("p_vol"), cur = val("p_cur"), tar = val("p_tar");
+    var acid = byId("p_acid").value;
+    if (cur <= tar) {
+      renderResult("p_res", "Подкисление не требуется", '<div class="res-sub">Текущий pH (' + cur.toFixed(1) + ') уже в безопасной зоне для брожения.</div>', "", "pH сусла " + cur.toFixed(1) + " — подкисление не требуется.");
+      return;
+    }
+    var diff = cur - tar;
+    var ratePerLit = acid === "citric" ? 1.2 : 1.5;
+    var grams = v * diff * ratePerLit;
+    var name = acid === "citric" ? "лимонной кислоты" : "яблочной/винной кислоты";
+    var main = "Внести " + grams.toFixed(1) + " г " + name;
+    var sub = '<div class="res-sub">Снижение pH с ' + cur.toFixed(1) + ' до ' + tar.toFixed(1) + ' на объём ' + v + ' л</div>';
+    var tip = "Раствори кислоту в стакане тёплой воды или сока перед внесением. Оптимальный pH 3.3–3.5 блокирует уксуснокислые бактерии.";
+    renderResult("p_res", main, sub, tip, "Подкисление " + v + " л (pH " + cur.toFixed(1) + " -> " + tar.toFixed(1) + "): внести " + grams.toFixed(1) + " г " + name + ".");
+  }
+
+  var dateInput = byId("n_date");
+  if (dateInput) {
+    dateInput.value = new Date().toISOString().split("T")[0];
+  }
+  function loadNotes() {
+    var raw = localStorage.getItem("shurochka_notes");
+    return raw ? JSON.parse(raw) : [];
+  }
+  function saveNotesArr(arr) {
+    localStorage.setItem("shurochka_notes", JSON.stringify(arr));
+  }
+  function renderNotes() {
+    var list = byId("notesList");
+    var arr = loadNotes();
+    if (!arr.length) {
+      list.innerHTML = '<div class="tip">Записей пока нет. Добавь первую партию выше.</div>';
+      return;
+    }
+    var now = new Date();
+    now.setHours(0, 0, 0, 0);
+    var html = "";
+    for (var i = 0; i < arr.length; i++) {
+      var item = arr[i];
+      var days = parseInt(item.days, 10) || 0;
+      var isReady = false;
+      var badgeHtml = "";
+      if (days > 0 && item.date) {
+        var start = new Date(item.date + "T00:00:00");
+        var targetDate = new Date(start.getTime() + days * 86400000);
+        var diffDays = Math.ceil((targetDate.getTime() - now.getTime()) / 86400000);
+        var targetStr = targetDate.toISOString().split("T")[0];
+        if (diffDays <= 0) {
+          isReady = true;
+          badgeHtml = '<div class="note-badge">ПОРА СНИМАТЬ ПРОБУ! (срок вышел ' + targetStr + ')</div>';
+        } else {
+          badgeHtml = '<div class="note-badge">До пробы: ' + diffDays + ' дн. (дата: ' + targetStr + ')</div>';
+        }
+      }
+      html += '<div class="note-item' + (isReady ? ' ready' : '') + '">' +
+        '<div class="note-head"><span class="note-title">' + item.name + '</span><span class="note-date">Закладка: ' + item.date + '</span></div>' +
+        badgeHtml +
+        '<div class="note-body"><b>Параметры:</b> ' + item.spec + ' | <b>Дуб/Специи:</b> ' + item.oak + '<br>' + item.text + '</div>' +
+        '<button type="button" class="del-btn" data-idx="' + i + '">Удалить</button>' +
+      '</div>';
+    }
+    list.innerHTML = html;
+    var delBtns = list.querySelectorAll(".del-btn");
+    for (var j = 0; j < delBtns.length; j++) {
+      delBtns[j].addEventListener("click", function() {
+        var idx = parseInt(this.getAttribute("data-idx"), 10);
+        var current = loadNotes();
+        current.splice(idx, 1);
+        saveNotesArr(current);
+        renderNotes();
+      });
+    }
+  }
+
+  byId("saveNoteBtn").addEventListener("click", function() {
+    var name = byId("n_name").value.trim() || "Партия без названия";
+    var date = byId("n_date").value || new Date().toISOString().split("T")[0];
+    var spec = byId("n_spec").value.trim() || "-";
+    var days = parseInt(byId("n_days").value, 10) || 0;
+    var oak = byId("n_oak").value.trim() || "-";
+    var text = byId("n_text").value.trim() || "";
+    var arr = loadNotes();
+    arr.unshift({ name: name, date: date, spec: spec, days: days, oak: oak, text: text });
+    saveNotesArr(arr);
+    byId("n_name").value = "";
+    byId("n_spec").value = "";
+    byId("n_oak").value = "";
+    byId("n_text").value = "";
+    renderNotes();
+  });
+
+  byId("exportNotesBtn").addEventListener("click", function() {
+    var arr = loadNotes();
+    if (!arr.length) return;
+    var lines = ["ЖУРНАЛ ПАРТИЙ — ШУРОЧКА НАСТАИВАЕТ...", "=========================================="];
+    for (var i = 0; i < arr.length; i++) {
+      lines.push((i+1) + ". " + arr[i].name + " (закладка: " + arr[i].date + ", таймер: " + (arr[i].days || 0) + " дн.)");
+      lines.push("   Параметры: " + arr[i].spec + " | Дуб/Специи: " + arr[i].oak);
+      if (arr[i].text) lines.push("   Заметки: " + arr[i].text);
+      lines.push("");
+    }
+    var nl = String.fromCharCode(13, 10);
+    var blob = new Blob([lines.join(nl)], { type: "text/plain;charset=utf-8" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "shurochka_journal.txt";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  });
+
+  var bindMap = [
+    [["d_vol", "d_str1", "d_str2"], calcDilution],
+    [["a_read", "a_temp"], calcAsp],
+    [["f_mode", "f_vol", "f_str"], calcFractional],
+    [["o_style", "o_form", "o_vol", "o_level"], calcOak],
+    [["m_sugar", "m_ratio", "m_yeast"], calcMash],
+    [["b_vol", "b_cur", "b_tar"], calcBrix],
+    [["c_v1", "c_s1", "c_v2", "c_s2"], calcBlend],
+    [["s_vol", "s_type"], calcSoft],
+    [["i_vol", "i_rec"], calcInfusion],
+    [["r_diam", "r_pack", "r_as"], calcColumn],
+    [["g_og", "g_fg", "g_vol"], calcGravity],
+    [["p_vol", "p_cur", "p_tar", "p_acid"], calcPh]
+  ];
+
+  for (var b = 0; b < bindMap.length; b++) {
+    (function(ids, fn) {
+      for (var k = 0; k < ids.length; k++) {
+        var el = byId(ids[k]);
+        el.addEventListener("input", fn);
+        el.addEventListener("change", fn);
+      }
+      fn();
+    })(bindMap[b][0], bindMap[b][1]);
+  }
+
+  renderNotes();
+})();
+</script>
+</body>
+</html>
