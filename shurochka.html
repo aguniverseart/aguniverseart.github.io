@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шурочка настаивает... | Комбайн винокура MAX + Журнал</title>
+<style>
+  :root {
+    --bg: #0c0b0a;
+    --card: #161412;
+    --card-border: #2c2620;
+    --accent: #d9822b;
+    --accent-soft: rgba(217, 130, 43, 0.12);
+    --text: #eee7dd;
+    --muted: #988d80;
+    --danger: #d94848;
+    --success: #4ea864;
+    --info: #4b8ec8;
+    --input-bg: #100e0d;
+  }
+  body.light-theme {
+    --bg: #f4efe6;
+    --card: #ffffff;
+    --card-border: #d8cfc2;
+    --accent: #b85d19;
+    --accent-soft: rgba(184, 93, 25, 0.10);
+    --text: #1c1916;
+    --muted: #665d52;
+    --danger: #c42b2b;
+    --success: #2d7a42;
+    --info: #28649e;
+    --input-bg: #faf7f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 14px;
+    max-width: 920px;
+    margin: 0 auto;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 10px 18px;
+    border-bottom: 1px solid var(--card-border);
+    margin-bottom: 18px;
+  }
+  .header-title h1 {
+    font-size: 1.45rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+  .header-title p {
+    font-size: 0.86rem;
+    color: var(--muted);
+  }
+  .theme-toggle {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    color: var(--text);
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 7px;
+    margin-bottom: 18px;
+  }
+  .tab-btn {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    color: var(--muted);
+    padding: 10px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+  .tab-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    border-color: var(--accent);
+  }
+  .panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .panel.active { display: block; }
+  .panel h2 { font-size: 1.12rem; margin-bottom: 5px; }
+  .panel .desc { font-size: 0.84rem; color: var(--muted); margin-bottom: 16px; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select, .field textarea {
+    width: 100%;
+    padding: 10px 11px;
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.95rem;
+    outline: none;
+  }
+  .field textarea { resize: vertical; min-height: 75px; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+  .result-box {
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--accent);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 8px;
+  }
+  .res-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--card-border);
+    gap: 10px;
+  }
+  .res-row:last-child { border-bottom: none; }
+  .res-label { font-size: 0.88rem; color: var(--muted); }
+  .res-val { font-size: 1.02rem; font-weight: 700; color: var(--text); text-align: right; }
+  .res-val.highlight { color: var(--accent); font-size: 1.18rem; }
+  .res-val.head { color: var(--danger); }
+  .res-val.body { color: var(--success); }
+  .res-val.info { color: var(--info); }
+  .note {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 12px;
+    background: var(--accent-soft);
+    padding: 10px 12px;
+    border-radius: 6px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+  .action-btn {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+  }
+  .action-btn.secondary {
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--card-border);
+  }
+  .action-btn.secondary:hover { border-color: var(--accent); }
+  .log-item {
+    background: var(--input-bg);
+    border: 1px solid var(--card-border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .log-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .log-title { font-weight: 700; color: var(--accent); font-size: 0.98rem; }
+  .log-meta { font-size: 0.8rem; color: var(--muted); margin-bottom: 6px; }
+  .log-text { font-size: 0.88rem; white-space: pre-wrap; }
+  .del-btn {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    padding: 3px 8px;
+    border-radius: 5px;
+    font-size: 0.75rem;
+    cursor: pointer;
+  }
+  footer {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 0.76rem;
+    color: var(--muted);
+    padding-bottom: 16px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-title">
+    <h1>ШУРОЧКА НАСТАИВАЕТ...</h1>
+    <p>Полный инженерный комбайн винокура MAX + Журнал партий (12 модулей · офлайн)</p>
+  </div>
+  <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">Светлая тема (День)</button>
+</header>
+
+<div class="tabs">
+  <button class="tab-btn active" onclick="openTab('dilute', this)">1. Разбавление</button>
+  <button class="tab-btn" onclick="openTab('temp', this)">2. Коррекция t°C</button>
+  <button class="tab-btn" onclick="openTab('cuts', this)">3. Дробная перегонка</button>
+  <button class="tab-btn" onclick="openTab('column', this)">4. Колонна (РК/БК)</button>
+  <button class="tab-btn" onclick="openTab('oak', this)">5. Дубовая щепа</button>
+  <button class="tab-btn" onclick="openTab('mash', this)">6. Брага / Гидромодуль</button>
+  <button class="tab-btn" onclick="openTab('brix', this)">7. Сок и Brix</button>
+  <button class="tab-btn" onclick="openTab('fg', this)">8. НП – КП (Крепость)</button>
+  <button class="tab-btn" onclick="openTab('blend', this)">9. Купаж (2 спирта)</button>
+  <button class="tab-btn" onclick="openTab('sugar_syrup', this)">10. Колер и Смягчение</button>
+  <button class="tab-btn" onclick="openTab('infuse', this)">11. Настойки</button>
+  <button class="tab-btn" onclick="openTab('journal', this)">12. Блокнот партий</button>
+</div>
+
+<!-- 1. РАЗБАВЛЕНИЕ -->
+<div id="dilute" class="panel active">
+  <h2>1. Разбавление дистиллята водой (с учётом контракции)</h2>
+  <p class="desc">Расчёт по таблицам плотности ГОСТ/Фертмана: учитывает физическое сжатие объёма при смешивании спирта и воды.</p>
+  <div class="grid">
+    <div class="field"><label>Объём дистиллята (мл)</label><input type="number" id="d_vol" value="3000" min="1" step="10" oninput="calcDilute()"></div>
+    <div class="field"><label>Начальная крепость (% об.)</label><input type="number" id="d_s1" value="68" min="1" max="96.6" step="0.1" oninput="calcDilute()"></div>
+    <div class="field"><label>Целевая крепость (% об.)</label><input type="number" id="d_s2" value="42" min="1" max="96" step="0.1" oninput="calcDilute()"></div>
+  </div>
+  <div class="result-box" id="d_res"></div>
+  <div class="note">Правило для кальвадоса: вливай дистиллят в воду (а не воду в спирт), чтобы не выбить эфирные масла в муть.</div>
+</div>
+
+<!-- 2. ТЕМПЕРАТУРА -->
+<div id="temp" class="panel">
+  <h2>2. Коррекция показаний ареометра АСП-3 по температуре</h2>
+  <p class="desc">Ареометры настроены на 20°C. Введи реальную температуру жидкости в цилиндре.</p>
+  <div class="grid">
+    <div class="field"><label>Показание ареометра (% об.)</label><input type="number" id="t_meas" value="45" min="0" max="96.6" step="0.1" oninput="calcTemp()"></div>
+    <div class="field"><label>Температура жидкости (°C)</label><input type="number" id="t_temp" value="26" min="0" max="50" step="0.5" oninput="calcTemp()"></div>
+  </div>
+  <div class="result-box" id="t_res"></div>
+</div>
+
+<!-- 3. ДРОБНАЯ ПЕРЕГОНКА -->
+<div id="cuts" class="panel">
+  <h2>3. Расчёт дробной перегонки (Головы / Тело / Хвосты)</h2>
+  <p class="desc">Расчёт по абсолютному спирту (АС) в спирте-сырце для фруктовых, зерновых и сахарных дистиллятов.</p>
+  <div class="grid">
+    <div class="field">
+      <label>Тип сырья (пресет долей)</label>
+      <select id="c_preset" onchange="applyCutsPreset()">
+        <option value="calvados">Кальвадос / Яблоки / Фрукты (8% головы / 15% хвосты)</option>
+        <option value="whiskey">Виски / Бурбон / Зерно (10% головы / 15% хвосты)</option>
+        <option value="cognac">Коньяк / Виноград (7% головы / 15% хвосты)</option>
+        <option value="sugar">Сахарная брага / Ректификат (10% головы / 12% хвосты)</option>
+      </select>
+    </div>
+    <div class="field"><label>Объём спирта-сырца (л)</label><input type="number" id="c_vol" value="12" min="0.1" step="0.1" oninput="calcCuts()"></div>
+    <div class="field"><label>Крепость спирта-сырца (% об.)</label><input type="number" id="c_str" value="32" min="1" max="90" step="0.5" oninput="calcCuts()"></div>
+    <div class="field"><label>Доля «Голов» (% от АС)</label><input type="number" id="c_head_pct" value="8" min="1" max="25" step="0.5" oninput="calcCuts()"></div>
+    <div class="field"><label>Доля «Хвостов» (% от АС)</label><input type="number" id="c_tail_pct" value="15" min="0" max="40" step="1" oninput="calcCuts()"></div>
+    <div class="field"><label>Ожидаемая крепость «Тела» (% об.)</label><input type="number" id="c_body_str" value="72" min="40" max="96.6" step="0.5" oninput="calcCuts()"></div>
+  </div>
+  <div class="result-box" id="c_res"></div>
+</div>
+
+<!-- 4. КОЛОННА -->
+<div id="column" class="panel">
+  <h2>4. Калькулятор ректификационной и бражной колонны (РК / БК)</h2>
+  <p class="desc">Расчёт рабочей мощности, скорости отбора голов и тела, флегмового числа и времени перегона.</p>
+  <div class="grid">
+    <div class="field">
+      <label>Диаметр колонны (царги)</label>
+      <select id="col_diam" onchange="applyColumnPreset()">
+        <option value="1.5">1.5 дюйма (38 мм)</option>
+        <option value="2.0" selected>2.0 дюйма (51 мм)</option>
+        <option value="3.0">3.0 дюйма (76 мм)</option>
+        <option value="4.0">4.0 дюйма (102 мм)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Тип насадки в царге</label>
+      <select id="col_pack" onchange="applyColumnPreset()">
+        <option value="spn" selected>СПН (спирально-призматическая)</option>
+        <option value="rpn">РПН (сетка Панченкова)</option>
+        <option value="plates">Колпачковая / тарельчатая колонна</option>
+      </select>
+    </div>
+    <div class="field"><label>Чистая мощность ТЭНа (Вт)</label><input type="number" id="col_watts" value="1800" min="300" max="12000" step="50" oninput="calcColumn()"></div>
+    <div class="field"><label>Объём АС в кубе (л)</label><input type="number" id="col_as" value="4.5" min="0.2" max="100" step="0.1" oninput="calcColumn()"></div>
+    <div class="field"><label>Флегмовое число (ФЧ) для «Тела»</label><input type="number" id="col_rr" value="4" min="1.5" max="10" step="0.5" oninput="calcColumn()"></div>
+  </div>
+  <div class="result-box" id="col_res"></div>
+  <div class="note" id="col_note"></div>
+</div>
+
+<!-- 5. ДУБОВАЯ ЩЕПА -->
+<div id="oak" class="panel">
+  <h2>5. Калькулятор дубовой щепы, кубиков и выдержки</h2>
+  <p class="desc">Навеска дуба, обжарка, крепость заливки и сроки выдержки под конкретный напиток.</p>
+  <div class="grid">
+    <div class="field">
+      <label>Целевой напиток</label>
+      <select id="o_style" onchange="calcOak()">
+        <option value="calvados">Кальвадос (яблочный дистиллят)</option>
+        <option value="cognac">Коньяк / Бренди (виноградный)</option>
+        <option value="whiskey">Виски (солодовый / зерновой)</option>
+        <option value="bourbon">Бурбон (кукурузный)</option>
+        <option value="rum">Тёмный ром (тростниковый)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>Тип дубового материала</label>
+      <select id="o_wood" onchange="calcOak()">
+        <option value="chips">Дубовая щепа / чипсы</option>
+        <option value="cubes">Дубовые кубики / сегменты</option>
+        <option value="staves">Дубовые бруски / палочки</option>
+      </select>
+    </div>
+    <div class="field"><label>Объём дистиллята (л)</label><input type="number" id="o_vol" value="5" min="0.5" step="0.5" oninput="calcOak()"></div>
+    <div class="field">
+      <label>Желаемая насыщенность</label>
+      <select id="o_intensity" onchange="calcOak()">
+        <option value="light">Лёгкая (фоновый дуб)</option>
+        <option value="medium" selected>Средняя (классический баланс)</option>
+        <option value="heavy">Плотная (глубокий танин)</option>
+      </select>
+    </div>
+  </div>
+  <div class="result-box" id="o_res"></div>
+  <div class="note" id="o_advice"></div>
+</div>
+
+<!-- 6. БРАГА И ГИДРОМОДУЛЬ -->
+<div id="mash" class="panel">
+  <h2>6. Калькулятор браги по гидромодулю и дрожжам</h2>
+  <p class="desc">Расчёт воды, объёма бродильного бака и навески дрожжей.</p>
+  <div class="grid">
+    <div class="field"><label>Вес сахара / декстрозы (кг)</label><input type="number" id="m_sugar" value="6" min="0.5" step="0.5" oninput="calcMash()"></div>
+    <div class="field"><label>Гидромодуль (л воды на 1 кг сахара)</label><input type="number" id="m_ratio" value="4" min="2.5" max="6" step="0.1" oninput="calcMash()"></div>
+    <div class="field">
+      <label>Тип дрожжей</label>
+      <select id="m_yeast" onchange="calcMash()">
+        <option value="turbo">Спиртовые Турбо (пачка на 25 л)</option>
+        <option value="dry">Сухие (20 г на 1 кг сахара)</option>
+        <option value="pressed">Прессованные сырые (100 г на 1 кг сахара)</option>
+        <option value="wine">Винные / сидровые (4 г на 10 л)</option>
+      </select>
+    </div>
+  </div>
+  <div class="result-box" id="m_res"></div>
+</div>
+
+<!-- 7. СОК И BRIX -->
+<div id="brix" class="panel">
+  <h2>7. Коррекция сахаристости яблочного сока (Brix)</h2>
+  <p class="desc">Сколько добавить сахара/декстрозы в яблочный сок для кальвадоса, чтобы выйти на нужную плотность.</p>
+  <div class="grid">
+    <div class="field"><label>Объём свежего сока (л)</label><input type="number" id="f_vol" value="30" min="1" step="0.5" oninput="calcFerm()"></div>
+    <div class="field"><label>Текущий сахар сока (% Brix)</label><input type="number" id="f_brix1" value="11" min="0" max="30" step="0.5" oninput="calcFerm()"></div>
+    <div class="field"><label>Целевая сахаристость (% Brix)</label><input type="number" id="f_brix2" value="18" min="1" max="28" step="0.5" oninput="calcFerm()"></div>
+  </div>
+  <div class="result-box" id="f_res"></div>
+</div>
+
+<!-- 8. НП-КП -->
+<div id="fg" class="panel">
+  <h2>8. Расчёт крепости браги / сидра по НП – КП</h2>
+  <p class="desc">Расчёт набродившего градуса и выхода спирта по ареометру АС-3.</p>
+  <div class="grid">
+    <div class="field"><label>Начальная плотность НП (% Brix)</label><input type="number" id="fg_og" value="16" min="1" max="32" step="0.5" oninput="calcFG()"></div>
+    <div class="field"><label>Конечная плотность КП (% Brix)</label><input type="number" id="fg_fg" value="1" min="-2" max="15" step="0.5" oninput="calcFG()"></div>
+    <div class="field"><label>Объём готовой браги / сидра (л)</label><input type="number" id="fg_vol" value="25" min="1" max="500" step="1" oninput="calcFG()"></div>
+  </div>
+  <div class="result-box" id="fg_res"></div>
+</div>
+
+<!-- 9. КУПАЖИРОВАНИЕ -->
+<div id="blend" class="panel">
+  <h2>9. Купажирование (смешивание двух спиртов/партий)</h2>
+  <p class="desc">Итоговая крепость и объём при смешивании двух партий разного градуса.</p>
+  <div class="grid">
+    <div class="field"><label>Объём партии №1 (мл)</label><input type="number" id="b_v1" value="2000" min="1" step="10" oninput="calcBlend()"></div>
+    <div class="field"><label>Крепость партии №1 (% об.)</label><input type="number" id="b_s1" value="65" min="0" max="96.6" step="0.1" oninput="calcBlend()"></div>
+    <div class="field"><label>Объём партии №2 (мл)</label><input type="number" id="b_v2" value="1000" min="1" step="10" oninput="calcBlend()"></div>
+    <div class="field"><label>Крепость партии №2 (% об.)</label><input type="number" id="b_s2" value="38" min="0" max="96.6" step="0.1" oninput="calcBlend()"></div>
+  </div>
+  <div class="result-box" id="b_res"></div>
+</div>
+
+<!-- 10. КОЛЕР И СМЯГЧЕНИЕ -->
+<div id="sugar_syrup" class="panel">
+  <h2>10. Сахарный колер, декстроза и глицерин</h2>
+  <p class="desc">Расчёт навески для смягчения жёсткости молодого дистиллята и янтарного цвета.</p>
+  <div class="grid">
+    <div class="field"><label>Объём готового напитка (л)</label><input type="number" id="s_vol" value="3" min="0.5" step="0.5" oninput="calcSoft()"></div>
+    <div class="field">
+      <label>Профиль смягчения</label>
+      <select id="s_mode" onchange="calcSoft()">
+        <option value="soft">Деликатный (для кальвадоса и виски)</option>
+        <option value="classic">Классический коньячный</option>
+        <option value="rich">Насыщенный (плотный цвет и вкус)</option>
+      </select>
+    </div>
+  </div>
+  <div class="result-box" id="s_res"></div>
+</div>
+
+<!-- 11. НАСТОЙКИ -->
+<div id="infuse" class="panel">
+  <h2>11. Настойки, мацерация и специи</h2>
+  <p class="desc">Точная закладка ингредиентов на твой объём спиртовой основы.</p>
+  <div class="grid">
+    <div class="field"><label>Объём основы (л)</label><input type="number" id="i_vol" value="3" min="0.5" step="0.5" oninput="calcInfuse()"></div>
+    <div class="field">
+      <label>Рецепт / направление</label>
+      <select id="i_type" onchange="calcInfuse()">
+        <option value="baked_apple">Печёные яблоки с корицей и ванилью</option>
+        <option value="chaga">Кедровка / Пряная на дубовой коре</option>
+        <option value="walnut">Перегородки грецкого ореха и чернослив</option>
+        <option value="berry">Ягодная наливка (вишня / смородина)</option>
+        <option value="absinthe">Абсент / Джин (ботаника под перегон)</option>
+      </select>
+    </div>
+  </div>
+  <div class="result-box" id="i_res"></div>
+</div>
+
+<!-- 12. БЛОКНОТ И ЖУРНАЛ ПАРТИЙ -->
+<div id="journal" class="panel">
+  <h2>12. Журнал и блокнот партий (с автосохранением)</h2>
+  <p class="desc">Записывай дату закладки на щепу, параметры браги, крепость и дегустационные заметки. Все записи хранятся прямо в памяти браузера на телефоне или компьютере.</p>
+  <div class="grid">
+    <div class="field"><label>Название партии (например: Кальвадос Антоновка #4)</label><input type="text" id="j_name" placeholder="Кальвадос урожай 2026"></div>
+    <div class="field"><label>Дата заливки / перегона</label><input type="date" id="j_date"></div>
+    <div class="field"><label>Объём и крепость (например: 5 л · 60%)</label><input type="text" id="j_stats" placeholder="5 л · 60% об."></div>
+    <div class="field"><label>Дуб / ингредиенты (например: 15 г франц. щепы Medium)</label><input type="text" id="j_oak" placeholder="15 г дубовой щепы Medium"></div>
+  </div>
+  <div class="field" style="margin-bottom: 12px;">
+    <label>Заметки мастера (сырьё, дрожжи, отбор голов, вкус при дегустации)</label>
+    <textarea id="j_notes" placeholder="Сок 12 Brix + декстроза до 18 Brix. Снял с щепы через 25 дней, разбавил до 42%..."></textarea>
+  </div>
+  <div class="btn-row">
+    <button class="action-btn" onclick="addLog()">Сохранить партию в журнал</button>
+    <button class="action-btn secondary" onclick="exportLogs()">Скачать журнал (.txt)</button>
+  </div>
+  <div id="j_list"></div>
+</div>
+
+<footer>
+  «Шурочка настаивает...» · Инженерный комбайн винокура MAX (12 модулей) · Работает офлайн
+</footer>
+
+<script>
+const densityTable = [
+  [0, 0.99823], [5, 0.99098], [10, 0.98471], [15, 0.97914], [20, 0.97359],
+  [25, 0.96787], [30, 0.96172], [35, 0.95493], [40, 0.94748], [45, 0.93939],
+  [50, 0.93075], [55, 0.92162], [60, 0.91208], [65, 0.90214], [70, 0.89182],
+  [75, 0.88109], [80, 0.86993], [85, 0.85825], [90, 0.84592], [95, 0.83265],
+  [96, 0.82983], [96.6, 0.82808], [100, 0.78927]
+];
+
+function getDensity20(abv) {
+  if (abv <= 0) return 0.99823;
+  if (abv >= 100) return 0.78927;
+  for (let i = 0; i < densityTable.length - 1; i++) {
+    let [x0, y0] = densityTable[i];
+    let [x1, y1] = densityTable[i + 1];
+    if (abv >= x0 && abv <= x1) return y0 + (y1 - y0) * ((abv - x0) / (x1 - x0));
+  }
+  return 0.95;
+}
+
+function toggleTheme() {
+  const isLight = document.body.classList.toggle('light-theme');
+  document.getElementById('themeBtn').textContent = isLight ? 'Тёмная тема (Ночь)' : 'Светлая тема (День)';
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function calcDilute() {
+  const v1 = parseFloat(document.getElementById('d_vol').value) || 0;
+  const s1 = parseFloat(document.getElementById('d_s1').value) || 0;
+  const s2 = parseFloat(document.getElementById('d_s2').value) || 0;
+  const box = document.getElementById('d_res');
+  if (v1 <= 0 || s1 <= 0 || s2 <= 0) return;
+  if (s2 >= s1) { box.innerHTML = '<div class="res-row"><span class="res-label" style="color:var(--danger)">Целевая крепость должна быть ниже начальной!</span></div>'; return; }
+  const absEthVol = v1 * (s1 / 100);
+  const vFinal = absEthVol / (s2 / 100);
+  const mWater = (vFinal * getDensity20(s2)) - (v1 * getDensity20(s1));
+  const vWater = mWater / 0.99823;
+  const contraction = (v1 + vWater) - vFinal;
+  box.innerHTML = `
+    <div class="res-row"><span class="res-label">Добавить воды (20°C):</span><span class="res-val highlight">${Math.round(vWater)} мл (${(vWater/1000).toFixed(2)} л)</span></div>
+    <div class="res-row"><span class="res-label">Итоговый объём напитка:</span><span class="res-val">${Math.round(vFinal)} мл (${(vFinal/1000).toFixed(2)} л)</span></div>
+    <div class="res-row"><span class="res-label">Абсолютного спирта (АС):</span><span class="res-val">${Math.round(absEthVol)} мл</span></div>
+    <div class="res-row"><span class="res-label">Контракция (сжатие объёма):</span><span class="res-val">−${contraction.toFixed(1)} мл</span></div>
+  `;
+}
+
+function calcTemp() {
+  const meas = parseFloat(document.getElementById('t_meas').value);
+  const temp = parseFloat(document.getElementById('t_temp').value);
+  const box = document.getElementById('t_res');
+  if (isNaN(meas) || isNaN(temp)) return;
+  let coeff = meas < 15 ? 0.16 : meas < 25 ? 0.25 : meas < 35 ? 0.33 : meas < 50 ? 0.38 : meas < 70 ? 0.35 : meas < 85 ? 0.31 : 0.26;
+  let trueAbv = Math.max(0, Math.min(100, meas - (temp - 20) * coeff));
+  const diff = trueAbv - meas;
+  box.innerHTML = `
+    <div class="res-row"><span class="res-label">Реальная крепость при 20°C:</span><span class="res-val highlight">${trueAbv.toFixed(1)} % об.</span></div>
+    <div class="res-row"><span class="res-label">Поправка к показанию:</span><span class="res-val">${diff >= 0 ? '+' : ''}${diff.toFixed(1)} %</span></div>
+  `;
+}
+
+function applyCutsPreset() {
+  const p = document.getElementById('c_preset').value;
+  if (p === 'calvados') { document.getElementById('c_head_pct').value = 8; document.getElementById('c_tail_pct').value = 15; document.getElementById('c_body_str').value = 72; }
+  if (p === 'whiskey') { document.getElementById('c_head_pct').value = 10; document.getElementById('c_tail_pct').value = 15; document.getElementById('c_body_str').value = 70; }
+  if (p === 'cognac') { document.getElementById('c_head_pct').value = 7; document.getElementById('c_tail_pct').value = 15; document.getElementById('c_body_str').value = 74; }
+  if (p === 'sugar') { document.getElementById('c_head_pct').value = 10; document.getElementById('c_tail_pct').value = 12; document.getElementById('c_body_str').value = 92; }
+  calcCuts();
+}
+
+function calcCuts() {
+  const vol = parseFloat(document.getElementById('c_vol').value) || 0;
+  const str = parseFloat(document.getElementById('c_str').value) || 0;
+  const hPct = parseFloat(document.getElementById('c_head_pct').value) || 0;
+  const tPct = parseFloat(document.getElementById('c_tail_pct').value) || 0;
+  const bStr = parseFloat(document.getElementById('c_body_str').value) || 70;
+  const box = document.getElementById('c_res');
+  if (vol <= 0 || str <= 0 || (hPct + tPct) >= 100) return;
+  const totalAS = vol * 1000 * (str / 100);
+  const headsVol = (totalAS * (hPct / 100)) / 0.88;
+  const bodyAS = totalAS * (1 - (hPct + tPct) / 100);
+  const bodyVol = bodyAS / (bStr / 100);
+  const drink42 = bodyAS / 0.42;
+  box.innerHTML = `
+    <div class="res-row"><span class="res-label">Абсолютный спирт (АС) в сырце:</span><span class="res-val">${Math.round(totalAS)} мл (${(totalAS/1000).toFixed(2)} л)</span></div>
+    <div class="res-row"><span class="res-label">Отбор «Голов» (при ~88%):</span><span class="res-val head">${Math.round(headsVol)} мл</span></div>
+    <div class="res-row"><span class="res-label">Ожидаемое «Тело» (при ${bStr}%):</span><span class="res-val body">${Math.round(bodyVol)} мл (${(bodyVol/1000).toFixed(2)} л)</span></div>
+    <div class="res-row"><span class="res-label">Готового напитка крепостью 42%:</span><span class="res-val highlight">~${(drink42/1000).toFixed(2)} л</span></div>
+  `;
+}
+
+function applyColumnPreset() {
+  const d = document.getElementById('col_diam').value;
+  const p = document.getElementById('col_pack').value;
+  let w = 1800;
+  if (d === '1.5') w = p === 'spn' ? 1100 : (p === 'rpn' ? 1300 : 1400);
+  if (d === '2.0') w = p === 'spn' ? 1800 : (p === 'rpn' ? 2100 : 2300);
+  if (d === '3.0') w = p === 'spn' ? 3500 : (p === 'rpn' ? 4000 : 4500);
+  if (d === '4.0') w = p === 'spn' ? 6000 : (p === 'rpn' ? 7000 : 7500);
+  document.getElementById('col_watts').value = w;
+  document.getElementById('col_rr').value = p === 'spn' ? 4 : (p === 'rpn' ? 3.5 : 2.5);
+  calcColumn();
+}
+
+function calcColumn() {
+  const watts = parseFloat(document.getElementById('col_watts').value) || 0;
+  const totalAS = parseFloat(document.getElementById('col_as').value) || 0;
+  const rr = parseFloat(document.getElementById('col_rr').value) || 4;
+  const pack = document.getElementById('col_pack').value;
+  const box = document.getElementById('col_res');
+  const note = document.getElementById('col_note');
+  if (watts <= 0 || totalAS <= 0) return;
+  const kw = watts / 1000;
+  const vaporFlowMlHr = kw * 4800;
+  const bodyRateMlHr = Math.round(vaporFlowMlHr / (rr + 1));
+  const headRateMlHr = Math.round(kw * 60);
+  const headsHours = (totalAS * 1000 * 0.10) / headRateMlHr;
+  const bodyHours = (totalAS * 1000 * 0.78) / bodyRateMlHr;
+  const totalHours = headsHours + bodyHours + 0.5;
+  box.innerHTML = `
+    <div class="res-row"><span class="res-label">Скорость отбора «Голов»:</span><span class="res-val head">${headRateMlHr} мл/час (~${(headRateMlHr/180).toFixed(1)} кап/сек)</span></div>
+    <div class="res-row"><span class="res-label">Рабочая скорость отбора «Тела»:</span><span class="res-val body">${bodyRateMlHr} мл/час (${(bodyRateMlHr/1000).toFixed(2)} л/ч)</span></div>
+    <div class="res-row"><span class="res-label">Возврат флегмы в колонну:</span><span class="res-val info">${(vaporFlowMlHr - bodyRateMlHr).toFixed(0)} мл/час (ФЧ = ${rr})</span></div>
+    <div class="res-row"><span class="res-label">Расчётное время перегона:</span><span class="res-val highlight">~${totalHours.toFixed(1)} ч (головы ${headsHours.toFixed(1)} ч + тело ${bodyHours.toFixed(1)} ч)</span></div>
+  `;
+  note.textContent = pack === 'plates'
+    ? "Для колпачковой колонны на фруктах (кальвадос) держи ФЧ 2.0–2.5 и крепость в струе 88–92%, чтобы сохранить яблочную ароматику."
+    : "Перед отбором голов дай колонне поработать «на себя» 20–30 минут. При скачке температуры в нижнем термометре на 0.1–0.2°C уменьшай отбор.";
+}
+
+function calcOak() {
+  const style = document.getElementById('o_style').value;
+  const wood = document.getElementById('o_wood').value;
+  const vol = parseFloat(document.getElementById('o_vol').value) || 0;
+  const intensity = document.getElementById('o_intensity').value;
+  const box = document.getElementById('o_res');
+  const advice = document.getElementById('o_advice');
+  const baseDose = {
+    calvados: { chips: 2.5, cubes: 5.0, staves: 7.0, abv: "55–60% об.", toast: "Слабая или средняя (Light / Medium)", daysChips: "2–4 недели", daysCubes: "1.5–3 месяца", daysStaves: "3–6 месяцев", tip: "Кальвадос не любит сильный обжиг (Heavy) — он даёт дым и прячет яблоко. Лучше французский или кавказский дуб лёгкой/средней обжарки." },
+    cognac: { chips: 3.5, cubes: 6.5, staves: 9.0, abv: "60–65% об.", toast: "Средняя (Medium / Medium+)", daysChips: "3–5 недель", daysCubes: "2–4 месяца", daysStaves: "4–8 месяцев", tip: "Для коньячного профиля отлично работает вымачивание щепы в портвейне или хересе в течение 10–14 дней перед закладкой." },
+    whiskey: { chips: 4.0, cubes: 8.0, staves: 10.0, abv: "58–63% об.", toast: "Средняя+ или сильная (Medium+ / Heavy)", daysChips: "3–6 недель", daysCubes: "2–5 месяцев", daysStaves: "4–9 месяцев", tip: "Для виски на щепе отлично заходит предварительная выдержка дуба в хересе Олоросо или сухом красном вине." },
+    bourbon: { chips: 5.0, cubes: 10.0, staves: 12.0, abv: "60–65% об.", toast: "Сильный обжиг (Heavy / «Крокодил»)", daysChips: "4–6 недель", daysCubes: "2–4 месяца", daysStaves: "4–8 месяцев", tip: "Бурбон требует глубокого обугливания дуба (карамель, ваниль, дым) и заливки крепостью 62–65%." },
+    rum: { chips: 4.5, cubes: 9.0, staves: 11.0, abv: "60–65% об.", toast: "Сильная обжарка (Heavy)", daysChips: "3–5 недель", daysCubes: "2–4 месяца", daysStaves: "4–7 месяцев", tip: "Тёмный ром любит сильную обжарку и каплю жжёного тростникового сахара после снятия с дуба." }
+  };
+  const mult = intensity === 'light' ? 0.65 : (intensity === 'heavy' ? 1.45 : 1.0);
+  const cfg = baseDose[style];
+  const gramsPerLiter = cfg[wood] * mult;
+  const totalGrams = gramsPerLiter * vol;
+  const timeStr = wood === 'chips' ? cfg.daysChips : (wood === 'cubes' ? cfg.daysCubes : cfg.daysStaves);
+  box.innerHTML = `
+    <div class="res-row"><span class="res-label">Навеска дуба на ${vol} л:</span><span class="res-val highlight">${totalGrams.toFixed(1)} г (${gramsPerLiter.toFixed(1)} г/л)</span></div>
+    <div class="res-row"><span class="res-label">Рекомендуемая обжарка:</span><span class="res-val info">${cfg.toast}</span></div>
+    <div class="res-row"><span class="res-label">Оптимальная крепость заливки:</span><span class="res-val">${cfg.abv}</span></div>
+    <div class="res-row"><span class="res-label">Ориентир по времени выдержки:</span><span class="res-val">${timeStr}</span></div>
+  `;
+  advice.textContent = "Совет мастера: " + cfg.tip + " Пробуй раз в неделю, чтобы не поймать «плинтусовку».";
+}
+
+function calcMash() {
+  const sugar = parseFloat(document.getElementById('m_sugar').value) || 0;
+  const ratio = parseFloat(document.getElementById('m_ratio').value) || 4;
+  const yeast = document.getElementById('m_yeast').value;
+  const box = document.getElementById('m_res');
+  const water = sugar * ratio;
+  const totalVol = water + sugar * 0.6;
+  const expectedAS = sugar * 0.59;
+  const mashAbv = (expectedAS / totalVol) * 100;
+  let yeastText = yeast === 'turbo' ? `${Math.ceil(totalVol / 25)} пач. турбо-дрожжей`
+    : yeast === 'dry' ? `${Math.round(sugar * 20)} г сухих дрожжей`
+    : yeast === 'pressed' ? `${Math.round(sugar * 100)} г прессованных дрожжей`
+    : `${(totalVol * 0.4).toFixed(1)} г винных/сидровых дрожжей`;
+  box.innerHTML = `
+    <div class="res-row"><span class="res-label">Залить чистой воды:</span><span class="res-val highlight">${water.toFixed(1)} л</span></div>
+    <div class="res-row"><span class="res-label">Объём готового сусла:</span><span class="res-val">${totalVol.toFixed(1)} л (бак от ${Math.ceil(totalVol * 1.2)} л)</span></div>
+    <div class="res-row"><span class="res-label">Навеска дрожжей:</span><span class="res-val info">${yeastText}</span></div>
+    <div class="res-row"><span class="res-label">Крепость браги / выход АС:</span><span class="res-val">~${mashAbv.toFixed(1)}% / ${expectedAS.toFixed(2)} л АС</span></div>
+  `;
+}
+
+function calcFerm() {
+  const vol = parseFloat(document.getElementById('f_vol').value) || 0;
+  const b1 = parseFloat(document.getElementById('f_brix1').value) || 0;
+  const b2 = parseFloat(document.getElementById('f_brix2').value) || 0;
+  const box = document.getElementById('f_res');
+  if (vol <= 0) return;
+  let addSugar = (b2 > b1 && b2 < 100) ? (vol * (b2 - b1)) / (100 - b2) : 0;
+  const totalSugar = vol * (b1 / 100) + addSugar;
+  const finalVol = vol + addSugar * 0.6;
+  const expectedAS = totalSugar * 0.59;
+  const mashAbv = (expectedAS / finalVol) * 100;
+  box.innerHTML = `
+    <div class="res-row"><span class="res-label">Добавить сахара / декстрозы:</span><span class="res-val highlight">${addSugar.toFixed(2)} кг</span></div>
+    <div class="res-row"><span class="res-label">Итоговый объём сусла:</span><span class="res-val">${finalVol.toFixed(1)} л</span></div>
+    <div class="res-row"><span class="res-label">Ожидаемая крепость сидра:</span><span class="res-val">~${mashAbv.toFixed(1)} % об.</span></div>
+    <div class="res-row"><span class="res-label">Выход абсолютного спирта (АС):</span><span class="res-val">${expectedAS.toFixed(2)} л</span></div>
+  `;
+}
+
+function calcFG() {
+  const og = parseFloat(document.getElementById('fg_og').value);
+  const fg = parseFloat(document.getElementById('fg_fg').value);
+  const vol = parseFloat(document.getElementById('fg_vol').value) || 0;
+  const box = document.getElementById('fg_res');
+  if (isNaN(og) || isNaN(fg)) return;
+  const ogSG = 1 + (og / (258.6 - ((og / 258.2) * 227.1)));
+  const fgSG = 1 + (fg / (258.6 - ((fg / 258.2) * 227.1)));
+  const abv = Math.max(0, (ogSG - fgSG) * 131.25);
+  const totalAS = vol * (abv / 100);
+  const attenuation = og > 0 ? ((og - fg) / og) * 100 : 0;
+  box.innerHTML = `
+    <div class="res-row"><span class="res-label">Набродившая крепость браги / сидра:</span><span class="res-val highlight">${abv.toFixed(1)} % об.</span></div>
+    <div class="res-row"><span class="res-label">Абсолютного спирта (АС) в баке:</span><span class="res-val body">${totalAS.toFixed(2)} л АС</span></div>
+    <div class="res-row"><span class="res-label">Степень сбраживания:</span><span class="res-val">${attenuation.toFixed(0)} %</span></div>
+  `;
+}
+
+function calcBlend() {
+  const v1 = parseFloat(document.getElementById('b_v1').value) || 0;
+  const s1 = parseFloat(document.getElementById('b_s1').value) || 0;
+  const v2 = parseFloat(document.getElementById('b_v2').value) || 0;
+  const s2 = parseFloat(document.getElementById('b_s2').value) || 0;
+  const box = document.getElementById('b_res');
+  if ((v1 + v2) <= 0) return;
+  const totalAS = v1 * (s1 / 100) + v2 * (s2 / 100);
+  const m1 = v1 * getDensity20(s1);
+  const m2 = v2 * getDensity20(s2);
+  const approxAbv = (totalAS / (v1 + v2)) * 100;
+  const realVol = (m1 + m2) / getDensity20(approxAbv);
+  const realAbv = (totalAS / realVol) * 100;
+  box.innerHTML = `
+    <div class="res-row"><span class="res-label">Итоговая крепость купажа:</span><span class="res-val highlight">${realAbv.toFixed(1)} % об.</span></div>
+    <div class="res-row"><span class="res-label">Итоговый объём смеси:</span><span class="res-val">${Math.round(realVol)} мл (${(realVol/1000).toFixed(2)} л)</span></div>
+    <div class="res-row"><span class="res-label">Всего абсолютного спирта:</span><span class="res-val">${Math.round(totalAS)} мл</span></div>
+  `;
+}
+
+function calcSoft() {
+  const vol = parseFloat(document.getElementById('s_vol').value) || 0;
+  const mode = document.getElementById('s_mode').value;
+  const box = document.getElementById('s_res');
+  const presets = { soft: { dex: 2.0, col: 1.5, glyc: 1.0 }, classic: { dex: 5.0, col: 4.0, glyc: 2.0 }, rich: { dex: 9.0, col: 7.0, glyc: 3.0 } };
+  const p = presets[mode];
+  box.innerHTML = `
+    <div class="res-row"><span class="res-label">Декстроза (глюкоза) для мягкости:</span><span class="res-val highlight">${(p.dex * vol).toFixed(1)} г</span></div>
+    <div class="res-row"><span class="res-label">Сахарный колер (карамель) для цвета:</span><span class="res-val">${(p.col * vol).toFixed(1)} мл</span></div>
+    <div class="res-row"><span class="res-label">Пищевой глицерин (по желанию):</span><span class="res-val">${(p.glyc * vol).toFixed(1)} мл</span></div>
+  `;
+}
+
+function calcInfuse() {
+  const vol = parseFloat(document.getElementById('i_vol').value) || 0;
+  const type = document.getElementById('i_type').value;
+  const box = document.getElementById('i_res');
+  const recipes = {
+    baked_apple: [["Печёные дольки яблок", `${Math.round(450 * vol)} г`], ["Корица (палочки)", `${(1.5 * vol).toFixed(1)} г`], ["Стручок ванили", `${(0.3 * vol).toFixed(1)} шт.`], ["Срок настаивания при 42–45%", "10–14 дней"]],
+    chaga: [["Кедровый орех (ошпаренный)", `${Math.round(40 * vol)} г`], ["Кора дуба (ошпаренная)", `${(2 * vol).toFixed(1)} г`], ["Мёд / декстроза", `${Math.round(15 * vol)} г`], ["Срок настаивания при 42–45%", "14–21 день"]],
+    walnut: [["Перегородки грецкого ореха", `${Math.round(15 * vol)} г`], ["Чернослив без косточки", `${Math.round(25 * vol)} г`], ["Гвоздика (бутоны)", `${Math.max(1, Math.round(1 * vol))} шт.`], ["Срок настаивания при 45%", "10–14 дней"]],
+    berry: [["Свежая / замороженная ягода", `${Math.round(600 * vol)} г`], ["Сахар / декстроза после слива", `${Math.round(150 * vol)} г`], ["Крепость заливки", "45–50% об."], ["Срок мацерации", "14–20 дней"]],
+    absinthe: [["Полынь горькая (соцветия)", `${Math.round(25 * vol)} г`], ["Фенхель + Анис зелёный (1:1)", `${Math.round(50 * vol)} г`], ["Крепость спирта (под перегон)", "80–85% об."], ["Срок настаивания", "7–10 дней"]]
+  };
+  box.innerHTML = recipes[type].map(r => `<div class="res-row"><span class="res-label">${r[0]}:</span><span class="res-val highlight">${r[1]}</span></div>`).join('');
+}
+
+const STORAGE_KEY = 'shurochka_distiller_logs_v1';
+
+function getLogs() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+  catch (e) { return []; }
+}
+
+function saveLogs(logs) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(logs));
+}
+
+function addLog() {
+  const name = document.getElementById('j_name').value.trim() || 'Партия без названия';
+  const date = document.getElementById('j_date').value || new Date().toISOString().slice(0, 10);
+  const stats = document.getElementById('j_stats').value.trim();
+  const oak = document.getElementById('j_oak').value.trim();
+  const notes = document.getElementById('j_notes').value.trim();
+
+  if (!stats && !oak && !notes) return;
+
+  const logs = getLogs();
+  logs.unshift({ id: Date.now(), name, date, stats, oak, notes });
+  saveLogs(logs);
+
+  document.getElementById('j_name').value = '';
+  document.getElementById('j_stats').value = '';
+  document.getElementById('j_oak').value = '';
+  document.getElementById('j_notes').value = '';
+  renderLogs();
+}
+
+function deleteLog(id) {
+  const logs = getLogs().filter(item => item.id !== id);
+  saveLogs(logs);
+  renderLogs();
+}
+
+function renderLogs() {
+  const list = document.getElementById('j_list');
+  const logs = getLogs();
+  if (logs.length === 0) {
+    list.innerHTML = '<div class="note">Журнал пока пуст. Добавь первую партию кальвадоса или настойки выше — она сохранится в браузере.</div>';
+    return;
+  }
+  list.innerHTML = logs.map(item => `
+    <div class="log-item">
+      <div class="log-head">
+        <span class="log-title">${escapeHtml(item.name)}</span>
+        <button class="del-btn" onclick="deleteLog(${item.id})">Удалить</button>
+      </div>
+      <div class="log-meta">Дата: ${escapeHtml(item.date)}${item.stats ? ' · ' + escapeHtml(item.stats) : ''}${item.oak ? ' · ' + escapeHtml(item.oak) : ''}</div>
+      ${item.notes ? `<div class="log-text">${escapeHtml(item.notes)}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function exportLogs() {
+  const logs = getLogs();
+  if (logs.length === 0) return;
+  const text = logs.map(l => `=== ${l.name} (${l.date}) ===
+Параметры: ${l.stats}
+Дуб/ингредиенты: ${l.oak}
+Заметки: ${l.notes}
+`).join('
+');
+  const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'shurochka_journal.txt';
+  a.click();
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+}
+
+document.getElementById('j_date').value = new Date().toISOString().slice(0, 10);
+calcDilute(); calcTemp(); calcCuts(); calcColumn(); calcOak(); calcMash(); calcFerm(); calcFG(); calcBlend(); calcSoft(); calcInfuse(); renderLogs();
+</script>
+</body>
+</html>
